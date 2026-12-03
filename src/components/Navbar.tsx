@@ -47,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             setScrollProgress((scrollY / totalHeight) * 100);
           }
 
-          const sections = ['home', 'work', 'skills', 'experience', 'contact'];
+          const sections = ['home', 'work', 'pricing', 'how-it-works', 'contact'];
           for (const section of sections) {
             const el = document.getElementById(section);
             if (el) {
@@ -70,9 +70,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navLinks = [
-    { label: 'Featured Work', href: '#work', id: 'work' },
-    { label: 'Skills & Stack', href: '#skills', id: 'skills' },
-    { label: 'Experience', href: '#experience', id: 'experience' },
+    { label: 'Live Samples', href: '#work', id: 'work' },
+    { label: 'Packages', href: '#pricing', id: 'pricing' },
+    { label: 'How It Works', href: '#how-it-works', id: 'how-it-works' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 

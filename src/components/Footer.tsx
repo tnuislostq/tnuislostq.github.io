@@ -37,19 +37,19 @@ export const Footer: React.FC = () => {
               href="#work"
               className="hover:text-[var(--text-primary)] transition-colors hover:underline"
             >
-              Featured Work
+              Live Samples
             </a>
             <a
-              href="#skills"
+              href="#pricing"
               className="hover:text-[var(--text-primary)] transition-colors hover:underline"
             >
-              Tech Stack
+              Packages
             </a>
             <a
-              href="#experience"
+              href="#how-it-works"
               className="hover:text-[var(--text-primary)] transition-colors hover:underline"
             >
-              Experience
+              How It Works
             </a>
             <a
               href={PERSONAL_INFO.resumeUrl}
@@ -104,10 +104,10 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Colophon line */}
         <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[var(--text-tertiary)]">
-          <span>Engineered with React, TypeScript & Python · 100% Deployed</span>
+          <span>Fast, Mobile-Friendly Business Websites · Delivered in 3–5 Days</span>
           <span className="flex items-center gap-2 text-[var(--accent)] font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            <span>Open for Full-Stack Roles & High-Impact Teams</span>
+            <span>Accepting New Small Business Website Projects</span>
           </span>
         </div>
       </div>

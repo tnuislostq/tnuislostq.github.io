@@ -4,9 +4,6 @@ import { TopoCirclesBackground } from './TopoCirclesBackground';
 import { Ridgeline } from './Ridgeline';
 import {
   ArrowRight,
-  FileText,
-  Terminal,
-  Download,
 } from 'lucide-react';
 
 interface HeroProps {
@@ -33,12 +30,12 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
           {/* Left Column: Hero Narrative */}
           <div className="lg:col-span-8 space-y-6 text-left">
 
-            {/* Eyebrow tag matching quanghuynh.com */}
+            {/* Eyebrow tag */}
             <p className="eyebrow text-xs font-mono text-[var(--accent)] tracking-wider uppercase font-semibold">
-              Full-Stack Engineering · Python Backends · React & Next.js · Cloud Architecture
+              Custom Business Websites · Mobile-Friendly · Delivered in 3–5 Days
             </p>
 
-            {/* Display Headline with Waving Hand (quanghuynh.com signature!) */}
+            {/* Display Headline with Waving Hand */}
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-xl sm:text-2xl font-mono font-semibold text-[var(--text-secondary)]">
                 <span>Hi, I’m Tanu.</span>
@@ -56,51 +53,36 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
               </div>
 
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-outfit tracking-tight text-[var(--text-primary)] leading-[1.15]">
-                I build resilient backend systems, real-time engines, and scalable web applications.
+                I Build Fast, Mobile-Friendly Websites That Help Small Businesses Get More Orders.
               </h1>
             </div>
 
-            {/* Pitch Copy */}
+            {/* Subheadline */}
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl font-sans">
-              I’m a full-stack developer. I pair <span className="text-[var(--text-primary)] font-semibold">Next.js and React front ends</span> with{' '}
-              <span className="text-[var(--text-primary)] font-semibold">robust Python back ends</span> (FastAPI, Django, Flask) and deploy them to real production URLs — not just git repositories. Ten+ self-driven live projects operating from database schema to cloud deploy, with AWS Cloud Practitioner certification.
+              Clean, custom-designed websites delivered in <span className="text-[var(--text-primary)] font-semibold">3–5 days</span>—ready for mobile visitors, Google search, and instant customer inquiries.
             </p>
 
-            {/* Hero Actions (exact stylish quanghuynh.com buttons) */}
+            {/* Hero Actions: See Website Packages + View Live Samples */}
             <div className="flex flex-wrap items-center gap-3 pt-2 hero-actions">
               <a
-                href="#work"
+                href="#pricing"
                 className="button personality-button"
                 data-personality="rally"
               >
                 <span className="personality-button__label">
-                  <span>View my work</span>
+                  <span>See Website Packages</span>
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </a>
 
-              <button
-                type="button"
-                onClick={openResume}
+              <a
+                href="#work"
                 className="button button-secondary personality-button"
               >
                 <span className="personality-button__label">
-                  <FileText className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span>View résumé</span>
+                  <span>View Live Samples</span>
                 </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={openTerminal}
-                className="button button-secondary personality-button"
-                title="Launch Developer CLI"
-              >
-                <span className="personality-button__label">
-                  <Terminal className="w-3.5 h-3.5 text-[var(--signal)]" />
-                  <span>CLI</span>
-                </span>
-              </button>
+              </a>
             </div>
 
             {/* Meet Tanu Card Action */}
@@ -109,7 +91,7 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
                 type="button"
                 onClick={openMeetTanu}
                 className="meet-tanu-card group"
-                title="Meet Tanu Vishwakarma — Full-Stack Developer"
+                title="Meet Tanu Vishwakarma — Website Designer & Builder"
               >
                 <img
                   src="/polished-professional-studio-portrait.png?v=2"
@@ -122,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
                 />
                 <div className="meet-tanu-card__copy">
                   <strong>Meet Tanu</strong>
-                  <span>Full-Stack Developer</span>
+                  <span>Business Website Builder</span>
                 </div>
                 <ArrowRight className="meet-tanu-card__arrow w-4 h-4" />
               </button>
@@ -172,45 +154,42 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
                 <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2 rounded-xl bg-[var(--surface-elevated)]/90 backdrop-blur-md border border-[var(--border)] shadow-md flex items-center justify-between text-xs font-mono pointer-events-none">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="font-semibold text-[var(--text-primary)]">Available for Roles</span>
+                    <span className="font-semibold text-[var(--text-primary)]">Accepting New Sites</span>
                   </div>
-                  <span className="text-[11px] text-[var(--accent)] font-bold">AWS Certified</span>
+                  <span className="text-[11px] text-[var(--accent)] font-bold">3–5 Day Launch</span>
                 </div>
               </div>
 
               {/* Caption below Photo */}
               <div className="mt-4 text-center space-y-1">
                 <div className="font-outfit font-bold text-base text-[var(--text-primary)]">
-                  Full-Stack Engineer &amp; Cloud Builder
+                  Small Business Web Designer
                 </div>
                 <p className="text-xs font-mono text-[var(--accent)]">
-                  10+ Live Cloud Systems · FastAPI · React · AWS
+                  Mobile-First · Fast Loading · Clear Pricing
                 </p>
                 <div className="pt-0.5 flex items-center justify-center gap-2 text-[11px] font-mono text-[var(--text-tertiary)]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Open to Remote &amp; Global Roles
+                    Free Preview Before Final Approval
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Quick Tech Badge Row */}
+            {/* Quick Benefit Badge Row */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-mono text-[var(--text-secondary)] pt-2">
               <span className="px-2.5 py-1 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)]">
-                FastAPI
+                Mobile-Friendly
               </span>
               <span className="px-2.5 py-1 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)]">
-                Django
+                Google Ready
               </span>
               <span className="px-2.5 py-1 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)]">
-                React
+                Direct Orders
               </span>
               <span className="px-2.5 py-1 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)]">
-                WebSockets
-              </span>
-              <span className="px-2.5 py-1 rounded-md bg-[var(--surface-elevated)] border border-[var(--border)]">
-                Render
+                3–5 Day Delivery
               </span>
             </div>
           </div>

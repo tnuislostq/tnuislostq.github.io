@@ -4,319 +4,426 @@ export const PERSONAL_INFO = {
   name: 'Tanu Vishwakarma',
   shortName: 'Tanu Vishwakarma',
   initials: 'TKV',
-  role: 'Junior Full-Stack Developer',
-  location: 'India',
+  role: 'Web Designer & Full-Stack Builder',
+  location: 'India (Serving Businesses Worldwide)',
   email: 'tanu63867@gmail.com',
   secondaryEmail: 'vishwakarmatanu6@gmail.com',
+  web3formsAccessKey: (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY || '',
   phone: '+91 97495 59370',
-  whatsappUrl: 'https://wa.me/919749559370?text=Hi%20Tanu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect%21',
+  whatsappUrl: 'https://wa.me/919749559370?text=Hi%20Tanu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20a%20website%20for%20my%20business%21',
   github: 'https://github.com/tnuislostq',
   githubUsername: 'tnuislostq',
   linkedin: 'https://www.linkedin.com/in/tanuvishwakarma',
   resumeUrl: '/resume.pdf',
   liveSiteUrl: 'https://tnuislostq.github.io/',
   availableForHire: true,
-  statusText: 'Junior Full-Stack Developer · Intern @ Zynvixs · React & Python',
-  bio: 'Junior Full-Stack Developer and Intern at Zynvixs Pvt. Ltd., pairing React and TypeScript front ends with robust Python back ends (FastAPI, Django, Flask) deployed to real production URLs. With 10 verified live production deployments spanning e-commerce, AI assistants, and enterprise cloud telemetry, plus AWS Cloud Practitioner certification, I focus on shipping maintainable, user-centric software.',
+  statusText: 'Building Fast, Mobile-Friendly Business Websites · Delivered in 3–5 Days',
+  bio: 'I build fast, mobile-friendly websites that help small businesses, bakeries, flower shops, gyms, and local brands turn visitors into paying customers—delivered in 3–5 days with clear pricing and zero tech headaches.',
   aboutDetailed: [
-    'I am a Junior Full-Stack Developer currently working as a remote Intern at Zynvixs Pvt. Ltd., architecting end-to-end web experiences that solve real-world problems.',
-    'Unlike projects that live only on localhost, each of my builds is deployed live on platforms like Render, Netlify, and AWS, with real API integrations (WebSockets, WhatsApp Business API, OpenAI LLMs, and PostgreSQL).',
-    'Certified in AWS Cloud Practitioner and Full Stack Development, I constantly stay curious, practicing clean code architecture, database optimization, and intuitive frontend interactions.'
+    'Currently building live production web interfaces for an active e-commerce platform while helping small businesses launch clean, high-converting websites.',
+    'Every website I deliver is built for phones first, loads fast, works smoothly on Google search, and makes it effortless for customers to message or order from you.',
+    'From flower shops and bakeries to fitness studios and service brands, you get a real working preview link in 2–3 days and free revisions before launch.'
   ],
   photos: [
     'https://tnuislostq.github.io/assets/photos/slide-2.jpg',
     'https://tnuislostq.github.io/assets/photos/slide-3.jpg'
   ],
   stats: [
-    { label: 'Live Projects', value: '10', desc: '100% verified & deployed' },
-    { label: 'Industry Role', value: 'Intern', desc: 'Zynvixs Pvt. Ltd. (Full-Stack)' },
-    { label: 'Certifications', value: '6', desc: 'AWS & GeeksforGeeks verified' },
-    { label: 'Deployment Rate', value: '100%', desc: 'Zero localhost-only repos' }
+    { label: 'Live Websites', value: '11', desc: '100% live & working' },
+    { label: 'Delivery Time', value: '3–5 Days', desc: 'Fast turnaround' },
+    { label: 'Mobile-Friendly', value: '100%', desc: 'Built for phone visitors' },
+    { label: 'Packages From', value: '₹3,000', desc: 'Transparent pricing' }
   ]
 };
 
-export const PROJECTS: Project[] = [
-  // --- TOP 5 FEATURED PROJECTS (Senior Developer Ranked 1 to 5 with live high-res screenshots) ---
+export interface WebsitePackage {
+  id: string;
+  name: string;
+  price: string;
+  timeline: string;
+  badge?: string;
+  popular?: boolean;
+  description: string;
+  features: string[];
+  selectValue: string;
+}
 
-  // #1: AI & Intelligent Systems (Highest market impact, LLM prompt architecture, STAR evaluation)
+export const WEBSITE_PACKAGES: WebsitePackage[] = [
+  {
+    id: 'starter',
+    name: 'Starter Landing Page',
+    price: '₹3,000',
+    timeline: '3 Days',
+    badge: 'Best for Quick Launch',
+    description: 'Everything a local shop, salon, cafe, or freelancer needs to look trustworthy online.',
+    features: [
+      '1-page mobile-responsive website',
+      'Services or menu showcase',
+      'Direct contact & inquiry form',
+      'Instagram, WhatsApp & social links'
+    ],
+    selectValue: 'Starter Landing Page (₹3,000 | 3 Days)'
+  },
+  {
+    id: 'business',
+    name: 'Business / Storefront Website',
+    price: '₹4,500',
+    timeline: '4–5 Days',
+    badge: 'Most Popular',
+    popular: true,
+    description: 'Built for growing shops, bakeries, studios, and boutiques ready for daily orders.',
+    features: [
+      'Up to 4 custom-designed pages',
+      'Product or photo gallery showcase',
+      'Direct order & customer inquiry flow',
+      'Google Maps & search-ready setup'
+    ],
+    selectValue: 'Business / Storefront Website (₹4,500 | 4–5 Days)'
+  },
+  {
+    id: 'custom',
+    name: 'Custom Brand Website',
+    price: '₹6,500+',
+    timeline: '5–7 Days',
+    badge: 'Tailored Experience',
+    description: 'A standout, multi-page brand experience tailored around your exact business workflow.',
+    features: [
+      'Tailored multi-page design',
+      'Custom animations & interactive sections',
+      'Custom booking, catalog, or order tools',
+      'Full domain & launch setup support'
+    ],
+    selectValue: 'Custom Brand Website (₹6,500+ | 5–7 Days)'
+  }
+];
+
+export const HOW_IT_WORKS_STEPS = [
+  {
+    step: '01',
+    timing: 'Day 1',
+    title: 'Pick a Style & Share Details',
+    description: 'Send your logo, photos, prices, and text—no technical knowledge needed.'
+  },
+  {
+    step: '02',
+    timing: 'Days 2–3',
+    title: 'Preview Your Live Site',
+    description: 'Review a working test link on your phone and request any tweaks.'
+  },
+  {
+    step: '03',
+    timing: 'Days 4–5',
+    title: 'Launch & Go Live',
+    description: 'Approve the final site, and your business is live online.'
+  }
+];
+
+export const PROJECTS: Project[] = [
+  // --- TOP 5 LIVE SAMPLES (Business-Outcome Focused) ---
+
+  // #1: Interactive Coaching Web App
   {
     id: 'ai-monk',
     title: 'ZenMonk AI',
-    subtitle: 'Mindful AI Interview Mentor & Anxiety Reducer',
-    description: 'An AI-powered mindful interview preparation assistant combining OpenAI LLM mock interview practice with 60-second mindfulness grounding routines to eliminate candidate anxiety.',
-    detailedDescription: 'ZenMonk transforms technical and behavioral interview preparation into focused, calm mastery. Powered by prompt-engineered AI personas (Master Zen Bodhi), real-time answer diagnosis with STAR framework refinement, and ambient mindful grounding, it empowers candidates to turn anxiety into unshakeable composure.',
+    subtitle: 'Interactive Coaching & Practice Web App',
+    description: 'Built an interactive practice platform with instant feedback and a 60-second calming guide so visitors stay focused, engaged, and confident.',
+    detailedDescription: 'ZenMonk transforms practice sessions into a calm, guided online experience. Visitors receive instant, structured feedback on their responses alongside an integrated 60-second breathing guide.',
     category: 'ai-realtime',
-    tags: ['Python', 'Flask', 'OpenAI API', 'Interview Simulator', 'Render', 'Gunicorn'],
+    tags: ['Interactive Web App', 'Instant Feedback', 'Guided Timer', 'Mobile-Friendly', 'Live Website'],
     liveUrl: 'https://ai-monk-interview-app.onrender.com/',
     githubUrl: 'https://github.com/tnuislostq/ZenMonk-Mindful-AI-Interview-Mentor',
     image: '/ai-monk.png',
     fallbackImage: '/ai-monk.png',
     demoGif: '/zenmonk-interview-demo.gif',
-    demoGifCaption: 'Live Demo: Master Zen Bodhi AI interview studio, question evaluation & 4-7-8 mindful breathing pacer.',
+    demoGifCaption: 'Live Preview: Interactive coaching room, instant feedback & 60-second calming timer.',
     featured: true,
-    metrics: 'Real-time STAR framework diagnosis & 60-sec anxiety reset',
+    metrics: 'Instant visitor feedback & guided 60-second calming timer',
     architecture: [
-      'Flask backend acting as a secure gateway to OpenAI LLM APIs',
-      'Stateful session buffer preserving interview context across multiple dialogue rounds',
-      'Instant diagnosis engine evaluating clarity, metrics, and structured responses',
-      'Responsive Zen-inspired UI with light/dark theme and ambient focus controls'
+      'Guided interactive practice flow built for clarity and ease of use',
+      'Saves session progress across steps so visitors never lose their place',
+      'Instant response check highlighting clear, actionable improvements',
+      'Clean mobile-friendly layout with light and dark reading modes'
     ],
     highlights: [
-      'Master Zen Bodhi AI mentor with structured interview simulations',
-      'Instant answer evaluation with 98% clarity feedback',
-      'Integrated 60-second breathing pacer for anxiety reduction',
-      'Live deployment on Render cloud'
+      'Interactive guided practice room for visitors',
+      'Instant, easy-to-read response feedback',
+      'Built-in 60-second calming breathing timer',
+      'Fast, live cloud-hosted web experience'
     ]
   },
 
-  // #2: Enterprise Cloud Architecture & TypeScript (High-information density, telemetry, SOC2, modern B2B SaaS)
+  // #2: Modern B2B & Service Brand Website
   {
     id: 'vektor-cloud',
     title: 'Vektor Cloud',
-    subtitle: 'Enterprise Cloud Infrastructure & Neural IT Operations',
-    description: 'A next-generation enterprise IT infrastructure and neural cloud management platform featuring an interactive telemetry dashboard, autonomous threat mitigation, and microsecond API routing.',
-    detailedDescription: 'Vektor Cloud presents autonomous multi-cloud infrastructure monitoring through a unified enterprise command surface. Built with React and TypeScript, it displays real-time telemetry metrics, automated threat mitigation status, and high-throughput routing diagnostics in a sleek dark glassmorphism interface.',
+    subtitle: 'Modern Service & Brand Showcase Website',
+    description: 'Crafted a high-trust business website with live status cards and interactive previews to help service companies look credible and win bigger clients.',
+    detailedDescription: 'Vektor Cloud gives modern businesses a sharp, trustworthy online presence. Visitors can explore service capabilities, view live performance cards, and understand complex offerings at a glance.',
     category: 'web',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Cloud Telemetry', 'Vite', 'Netlify'],
+    tags: ['Business Website', 'Interactive Previews', 'Modern Design', 'Fast Loading', 'Mobile-Ready'],
     liveUrl: 'https://vektorcloud.netlify.app/',
     githubUrl: 'https://github.com/tnuislostq/vektor-cloud-platform',
     image: '/vektor-cloud.png',
     fallbackImage: '/vektor-cloud.png',
     featured: true,
-    metrics: 'Autonomous threat mitigation & microsecond routing',
+    metrics: 'High-trust visual presentation & interactive service previews',
     architecture: [
-      'React and TypeScript frontend for an interactive cloud operations dashboard',
-      'Tailwind CSS styling with responsive dark glassmorphism design system',
-      'Telemetry data visualization with multi-cloud monitoring widgets',
-      'Production build deployed on Netlify global CDN'
+      'Clean, modern layout designed to build instant visitor trust',
+      'Interactive preview cards that highlight key business benefits',
+      'Responsive design tailored for desktop and mobile decision-makers',
+      'Fast global hosting for instant page loads'
     ],
     highlights: [
-      'Autonomous cloud infrastructure telemetry dashboard',
-      'Enterprise IT operations intelligence interface',
-      'Modern dark glassmorphism visual design',
-      'Live deployment on Netlify'
+      'Interactive service and status showcase',
+      'Clear, structured layout for business buyers',
+      'Sleek modern dark aesthetic',
+      'Fast loading on every device'
     ]
   },
 
-  // #3: E-Commerce & Commercial Transaction Workflow (Interactive tier customizer, dynamic pricing, WhatsApp API)
+  // #3: Online Flower, Cake & Gift Storefront
   {
-    id: 'cake-and-crumb',
-    title: 'Cake & Crumbs',
-    subtitle: 'Artisan Bakery E-Commerce with WhatsApp Checkout',
-    description: 'A vibrant React storefront featuring an interactive custom cake builder, live ingredient pricing, persistent local storage cart, and seamless checkout dispatch via WhatsApp Business API.',
-    detailedDescription: 'Cake & Crumbs delivers a delightful digital shopping experience for bespoke baked goods. Customers can customize layers, toppings, and personalized messages with immediate price recalculation, then send the exact formatted order directly to the bakery via WhatsApp.',
+    id: 'the-daily-bouquet',
+    title: 'The Daily Bouquet',
+    subtitle: 'Online Flower, Cake & Gift Shop',
+    description: 'Designed a complete online flower and gift storefront with a 3-step gift finder, custom bundle builder, pincode delivery checker, and live order tracking.',
+    detailedDescription: 'The Daily Bouquet makes online gifting effortless on any phone or laptop. Customers can pick arrangement sizes, add custom printed greeting cards, check same-day pincode delivery, build 3-item gift bundles, and track their order status live.',
     category: 'ecommerce',
-    tags: ['React', 'Tailwind CSS', 'WhatsApp Business API', 'Netlify', 'LocalStorage'],
-    liveUrl: 'https://cake-and-crumbs.netlify.app',
-    githubUrl: 'https://github.com/tnuislostq/bakery-website',
-    image: '/cake-and-crumb.webp',
-    fallbackImage: '/cake-and-crumb.png',
-    demoGif: '/cake-customizer-demo.gif',
-    demoGifCaption: 'Live Demo: Real-time cake customizer, flavor & tier selection, dynamic pricing and WhatsApp checkout dispatch.',
+    tags: ['Online Storefront', 'Mobile-First', 'Gift Finder', 'Bundle Builder', 'Order Tracking'],
+    liveUrl: 'https://the-daily-bouquet.vercel.app',
+    githubUrl: 'https://github.com/tnuislostq/the-daily-bouquet',
+    image: '/the-daily-bouquet.png',
+    fallbackImage: '/the-daily-bouquet.png',
     featured: true,
-    metrics: 'Direct WhatsApp order dispatch & custom tier builder',
+    metrics: '3-step gift finder, custom bundles, pincode check & live order tracker',
     architecture: [
-      'Component-driven cake customizer with reactive pricing calculation',
-      'Persistent cart state using HTML5 LocalStorage',
-      'Dynamic WhatsApp URL generator with URI-encoded line items and totals',
-      'Optimized asset loading hosted on Netlify CDN'
+      'Mobile-first storefront designed for fast browsing and quick checkout',
+      'Instant search, category filters, and delivery pincode checker',
+      'Interactive custom bundle builder and printed greeting card preview',
+      'Live 4-step order tracking page and printable customer receipts'
     ],
     highlights: [
-      'Interactive visual cake flavor & topping selector',
-      'One-tap checkout routing directly to bakery WhatsApp',
-      'Persistent shopping cart across page refreshes',
-      'Snappy, appetizing mobile UI with Tailwind CSS'
+      '3-step Gift Finder quiz & custom bundle builder with live totals',
+      'Printed greeting card studio with Linen, Blush & Velvet themes',
+      '6-digit pincode delivery checker with express dispatch countdown',
+      'Live order tracking page & easy store management console'
     ]
   },
 
-  // #4: Complex Relational Database & Learning Roadmap Engine (Django, PostgreSQL, adaptive scoring)
+  // #4: Online Assessment & Learning Portal
   {
     id: 'asalps',
     title: 'ASALPS',
-    subtitle: 'Adaptive Skill Audit & Learning Path System',
-    description: 'A comprehensive full-stack skill-assessment platform that evaluates user competencies and recommends customized, algorithmic learning paths for every learner.',
-    detailedDescription: 'ASALPS solves fragmented self-study by providing dynamic diagnostic tests. As users answer questions, the adaptive backend evaluates skill tiers across various programming languages, generating personalized roadmap roadmaps and tracking completion milestones.',
+    subtitle: 'Online Skill Quiz & Learning Portal',
+    description: 'Created an interactive quiz and learning portal that evaluates visitor answers and generates a personalized step-by-step improvement plan.',
+    detailedDescription: 'ASALPS helps learners figure out what to study next without guesswork. Users take a quick interactive test and automatically receive a tailored roadmap matched to their strengths and gaps.',
     category: 'fullstack',
-    tags: ['Django', 'Python', 'Bootstrap', 'PostgreSQL', 'Render', 'REST API'],
+    tags: ['Custom Portal', 'Interactive Quiz', 'Personalized Plans', 'Mobile-Responsive', 'Live Hosted'],
     liveUrl: 'https://asalps-app.onrender.com',
     githubUrl: 'https://github.com/tnuislostq/ASALPS.app',
     image: '/asalps.png',
     fallbackImage: '/asalps.png',
     featured: true,
-    metrics: 'Dynamic Diagnostic & Custom Learning Roadmaps',
+    metrics: 'Automated skill quiz & custom step-by-step plans',
     architecture: [
-      'Django ORM with relational schema for questions, skills, and user submissions',
-      'Dynamic scoring engine evaluating knowledge levels across domains',
-      'Session-persisted diagnostics with granular progression analytics',
-      'Continuous deployment pipeline on Render cloud'
+      'Organized question bank and user progress tracking',
+      'Smart scoring that adapts to each user’s answers',
+      'Clear progress summary with personalized next steps',
+      'Mobile-friendly pages for studying on any screen'
     ],
     highlights: [
-      'Adaptive diagnostic test engine',
-      'Dynamic curriculum generator based on weak-spot analysis',
-      'Full administrative grading & question pool management',
-      'Mobile-responsive UI built with clean Bootstrap components'
+      'Interactive quiz flow that adapts to user answers',
+      'Personalized step-by-step recommendation plan',
+      'Easy question and topic management',
+      'Clean, mobile-friendly interface'
     ]
   },
 
-  // #5: Athletic Web Architecture & High-Converting Intake (Dark athletic design, interactive weekly schedule)
+  // #5: Online Bakery Storefront
+  {
+    id: 'cake-and-crumb',
+    title: 'Cake & Crumb',
+    subtitle: 'Online Bakery Storefront',
+    description: 'Designed a mobile-first cake catalog with custom flavor options and a 1-click order flow so customers can order straight from their phone.',
+    detailedDescription: 'Cake & Crumb turns social media and local browsers into paying bakery customers. Shoppers pick cake flavors, frosting, toppings, and a custom message with instant price updates, then send their ready-to-confirm order in one tap.',
+    category: 'ecommerce',
+    tags: ['Online Storefront', 'Custom Cake Builder', '1-Click Order Flow', 'Mobile-First', 'Fast Checkout'],
+    liveUrl: 'https://cake-and-crumbs.netlify.app',
+    githubUrl: 'https://github.com/tnuislostq/bakery-website',
+    image: '/cake-and-crumb.webp',
+    fallbackImage: '/cake-and-crumb.png',
+    demoGif: '/cake-customizer-demo.gif',
+    demoGifCaption: 'Live Preview: Custom cake flavor picker, live price updates & 1-click phone order flow.',
+    featured: true,
+    metrics: '1-click phone order flow & live custom cake pricing',
+    architecture: [
+      'Visual cake customizer with instant total price calculation',
+      'Shopping bag that remembers customer choices on refresh',
+      '1-click order summary sent straight to WhatsApp with all details',
+      'Fast-loading mobile gallery built for hungry shoppers'
+    ],
+    highlights: [
+      'Interactive cake flavor, frosting & topping selector',
+      '1-tap order button sending formatted details to WhatsApp',
+      'Saved shopping bag across page refreshes',
+      'Fast, appetizing mobile layout'
+    ]
+  },
+
+  // --- ADDITIONAL LIVE SAMPLES ---
   {
     id: 'kinetic-fitness',
-    title: 'Kinetic Fitness Studio',
-    subtitle: 'Modern Fitness & Member Intake Portal',
-    description: 'A high-energy, dark-themed responsive web application for KINETIC Fitness Studio built with React and Tailwind CSS. Features dynamic class schedules, trainer rosters, tiered membership plans, and client intake registration.',
-    detailedDescription: 'Crafted with bold athletic typography and high-contrast visuals, Kinetic Fitness provides a digital home for members to browse class timings, reserve training slots, and sign up for membership tiers.',
+    title: 'Kinetic Fitness',
+    subtitle: 'Gym & Studio Website',
+    description: 'Built a high-energy landing page with membership plans, class schedules, and a trial-booking form to turn local visitors into walk-in members.',
+    detailedDescription: 'Kinetic Fitness gives local gyms and fitness studios a bold, persuasive website. Visitors can compare membership tiers, check weekly class timings, meet trainers, and book a trial visit directly from their phone.',
     category: 'web',
-    tags: ['React', 'Tailwind CSS', 'JavaScript', 'Responsive UI', 'Netlify'],
+    tags: ['Gym Website', 'Membership Plans', 'Class Schedules', 'Trial Booking Form', 'Mobile-Friendly'],
     liveUrl: 'https://kinetic-fitnesss.netlify.app',
     githubUrl: 'https://github.com/tnuislostq/kinetic-fitness',
     image: '/kinetic-fitness.webp',
     fallbackImage: '/kinetic-fitness.png',
-    featured: true,
-    metrics: 'Dynamic class scheduler & tiered intake registration',
+    featured: false,
+    metrics: 'Membership pricing cards, weekly schedule & trial booking form',
     architecture: [
-      'Modular React components for trainer profiles and schedules',
-      'Mobile-first responsive navigation with modern Tailwind CSS styling',
-      'Client-side form intake with validation',
-      'Production deployment on Netlify'
+      'Clear membership pricing matrix built for quick comparison',
+      'Mobile-first navigation for visitors searching on the go',
+      'Simple trial-booking form that captures new walk-in leads',
+      'Fast static hosting with instant page load'
     ],
     highlights: [
-      'Dynamic weekly schedule matrix',
-      'Trainer showcase with specialties and bios',
-      'Tiered membership comparison matrix',
-      'Modern dark athletic aesthetic'
+      'Weekly class schedule overview',
+      'Trainer profiles and specialties',
+      'Clear tiered membership pricing cards',
+      'High-energy dark visual style'
     ]
   },
-
-  // --- ADDITIONAL LIVE PROJECTS (Archive & Lab builds with verified URLs) ---
   {
     id: 'flow-track',
     title: 'FlowTrack',
-    subtitle: 'Full-Stack Cycle Analytics & Health Insights',
-    description: 'A full-stack reproductive health tracking platform with period cycle prediction, ovulation window calculation, symptom logging, and historical cycle analytics.',
-    detailedDescription: 'FlowTrack provides an empathetic, privacy-focused health tracker. With smart mathematical prediction models, users log flow, moods, and symptoms while viewing calendar projections and health metrics.',
+    subtitle: 'Personal Health & Cycle Calendar App',
+    description: 'Built a clean, private wellness tracking web app with smart calendar forecasts, daily symptom notes, and easy-to-read health summaries.',
+    detailedDescription: 'FlowTrack gives users a calm, private space to log daily wellness notes and view upcoming calendar forecasts in a clean mobile-friendly layout.',
     category: 'fullstack',
-    tags: ['Flask', 'Python', 'JavaScript', 'Render', 'HealthTech', 'Chart Analytics'],
+    tags: ['Wellness App', 'Smart Calendar', 'Daily Notes', 'Mobile-Friendly'],
     liveUrl: 'https://flow-track-w0md.onrender.com',
     githubUrl: 'https://github.com/tnuislostq/flow-track',
     image: '/flow-track.png',
     fallbackImage: '/flow-track.png',
     featured: false,
-    metrics: 'Algorithmic cycle prediction & multi-symptom logging',
+    metrics: 'Smart calendar predictions & daily wellness logging',
     architecture: [
-      'Flask backend modeling rolling average cycle periods',
-      'Client-side calendar view with color-coded fertile windows',
-      'Multi-variable symptom correlation engine',
-      'Production deployment on Render'
+      'Clear monthly calendar highlighting upcoming dates',
+      'Simple daily check-in for mood and symptoms',
+      'Fast, private, mobile-friendly interface'
     ],
     highlights: [
-      'Cycle prediction with rolling historical data',
-      'Interactive menstrual calendar with fertile window highlights',
-      'Daily mood & physical symptom recording',
-      'Clean, sensitive, and responsive UI'
+      'Automatic date forecasting from past entries',
+      'Color-coded monthly calendar view',
+      'Quick daily mood & symptom tracking',
+      'Clean, calm, responsive design'
     ]
   },
   {
     id: 'tuko',
     title: 'TUKO',
-    subtitle: 'Real-Time Chat Application with AI Assistant',
-    description: 'A high-speed real-time messaging application connecting a React frontend to a FastAPI backend over bi-directional WebSockets, with an intelligent AI copilot embedded directly into the chat stream.',
-    detailedDescription: 'TUKO demonstrates real-time asynchronous communication under load. Built with FastAPI WebSockets and React, messages transmit with sub-50ms latency. The integrated AI assistant can be summoned inline with queries or prompts without breaking room discussions.',
+    subtitle: 'Live Messaging & Smart Assistant App',
+    description: 'Created a fast live chat web app with instant message delivery and a built-in smart helper that answers questions right inside the conversation.',
+    detailedDescription: 'TUKO lets groups message each other in real time with zero page reloads, plus summon a built-in assistant directly inside the chat whenever they need quick answers.',
     category: 'ai-realtime',
-    tags: ['React', 'FastAPI', 'WebSockets', 'Python', 'Render', 'AI Integration'],
+    tags: ['Live Chat', 'Instant Messaging', 'Smart Helper', 'Fast Updates'],
     liveUrl: 'https://tuko-chat.onrender.com',
     githubUrl: 'https://github.com/tnuislostq/TUKO-chat-application',
     image: '/tuko.png',
     fallbackImage: '/tuko.png',
     featured: false,
-    metrics: '<50ms WebSocket latency & live AI assistant',
+    metrics: 'Instant message delivery & built-in chat assistant',
     architecture: [
-      'FastAPI WebSocket connection manager handling concurrent broadcast channels',
-      'Event-driven JSON messaging protocol with heartbeat keep-alive',
-      'AI assistant module answering contextual user inquiries directly in room',
-      'Optimistic UI state in React with auto-reconnect fallback'
+      'Instant live message delivery without refreshing the page',
+      'Built-in smart assistant inside chat rooms',
+      'Online user status and automatic reconnect'
     ],
     highlights: [
-      'Instant bi-directional messaging with zero polling',
-      'In-thread AI copilot responding to commands',
-      'Active user presence and connection state indicators',
-      'Resilient reconnection logic for unstable networks'
+      'Instant two-way live messaging',
+      'In-chat smart assistant for quick answers',
+      'Active user status indicators',
+      'Smooth experience even on slower connections'
     ]
   },
   {
     id: 'sitepulse',
     title: 'SitePulse',
-    subtitle: 'Production-Ready Website & SEO Audit Engine',
-    description: 'A high-performance asynchronous website audit and security API featuring SSRF protection, distributed scraping, caching, rate limiting, and CI/CD automation.',
-    detailedDescription: 'Built for high reliability under real-world web traffic, SitePulse performs deep automated SEO, security header inspection, and load diagnostics with multi-layered SSRF filtering to safeguard internal cloud networks.',
+    subtitle: 'Website Speed & SEO Checkup Tool',
+    description: 'Built an automated website checkup tool that scans any business URL and flags Google search (SEO), speed, and security improvements in seconds.',
+    detailedDescription: 'SitePulse helps site owners quickly check if their pages are search-friendly, fast, and properly configured before launching or running ads.',
     category: 'fullstack',
-    tags: ['FastAPI', 'Python', 'Render', 'SSRF Protection', 'Web Scraping', 'REST API', 'CI/CD'],
+    tags: ['SEO Checkup', 'Website Audit', 'Fast Scan', 'Google Search Ready'],
     liveUrl: 'https://sitepulse-audit.onrender.com',
     githubUrl: 'https://github.com/tnuislostq/SitePulse',
     image: '/sitepulse.png',
     fallbackImage: '/sitepulse.png',
     featured: false,
-    metrics: 'Asynchronous scraping with SSRF protection & rate limiting',
+    metrics: 'Instant SEO, speed & security checkup report',
     architecture: [
-      'FastAPI asynchronous endpoints with concurrent request workers',
-      'SSRF protection layer intercepting malicious internal IP targets',
-      'In-memory caching and token-bucket rate limiting',
-      'Automated GitHub Actions CI/CD deployment to Render'
+      'Automated page scanner checking Google search tags and headers',
+      'Built-in safeguards for reliable public scanning',
+      'Clear, actionable checkup summary'
     ],
     highlights: [
-      'Comprehensive SEO & security header auditing',
-      'Robust SSRF defense preventing internal network leakage',
-      'Interactive Swagger / OpenAPI live documentation',
-      'Containerized and deployed on Render'
+      'Checks SEO tags and page readiness in seconds',
+      'Verifies site security headers',
+      'Fast, easy-to-read results',
+      'Live cloud-hosted checkup tool'
     ]
   },
   {
     id: 'expense-splitter',
     title: 'TabMate (Expense Splitter)',
-    subtitle: 'Group Tab Tracker with Debt Minimization Algorithm',
-    description: 'A smart group tab calculation tool featuring greedy graph algorithms to minimize transaction counts, split bills across uneven groups, and generate clear settlement paths.',
-    detailedDescription: 'Built to solve the headache of shared vacation and roommate expenses. The app uses a greedy debt minimization algorithm to collapse multi-party debts into the minimum possible transactions.',
+    subtitle: 'Group Bill & Trip Expense Calculator',
+    description: 'Built a simple group bill-splitting tool that calculates who owes whom in seconds and reduces group payments down to the fewest transfers.',
+    detailedDescription: 'TabMate takes the awkward math out of shared trips, dinners, and roommate bills by automatically simplifying payments into a clear settlement list.',
     category: 'fullstack',
-    tags: ['Flask', 'Python', 'Greedy Algorithms', 'Debt Simplification', 'Render'],
+    tags: ['Bill Splitter', 'Smart Math', 'Trip Planner', 'Clean UI'],
     liveUrl: 'https://expense-splitter-group-tab-tracker.onrender.com',
     githubUrl: 'https://github.com/tnuislostq/Expense-Splitter-Group-Tab-Tracker',
     image: '/expense-splitter.png',
     fallbackImage: '/expense-splitter.png',
     featured: false,
-    metrics: 'Minimizes N-party debt graph to minimal transactions',
+    metrics: 'Simplifies group bills into the fewest possible payments',
     architecture: [
-      'Greedy algorithm reducing cash transfers among group members',
-      'Categorized expense breakdown with percentage splitting',
-      'Exportable settlement breakdown view'
+      'Instant net balance calculation across group members',
+      'Supports custom and uneven bill splits',
+      'Clean, easy-to-share settlement summary'
     ],
     highlights: [
-      'Automated net balance computation',
-      'Greedy debt reduction graph solver',
-      'Simple, intuitive transaction ledger',
-      'Live deployment on Render'
+      'Automatic balance calculations',
+      'Minimal payment step solver',
+      'Simple transaction ledger',
+      'Works cleanly on mobile phones'
     ]
   },
   {
     id: 'portfolio-html-css-js',
     title: 'DevPortfolio 1.0',
-    subtitle: 'Responsive Web Architecture & Validated Intake',
-    description: 'A clean, responsive personal portfolio built with semantic HTML5, CSS3, and vanilla JavaScript. Features an accessible theme toggle saved to localStorage, scroll reveal animations, and a validated client inquiry system.',
-    detailedDescription: 'Engineered without heavy frontend framework dependencies to demonstrate rock-solid fundamentals in DOM manipulation, asynchronous form handling, responsive CSS grid/flexbox layouts, and persistent theme states.',
+    subtitle: 'Clean Personal Landing Page',
+    description: 'Designed a lightweight, ultra-fast personal showcase page with dark/light mode, smooth scroll animations, and an instant inquiry form.',
+    detailedDescription: 'A clean, fast-loading single-page showcase built for instant loading on mobile connections, complete with smooth section reveals and an easy contact form.',
     category: 'web',
-    tags: ['JavaScript', 'HTML5', 'CSS3', 'GitHub Pages', 'LocalStorage', 'Responsive'],
+    tags: ['Landing Page', 'Fast Loading', 'Dark & Light Mode', 'Mobile-Friendly'],
     liveUrl: 'https://tnuislostq.github.io/portfolio-html-css-js/',
     githubUrl: 'https://github.com/tnuislostq/portfolio-html-css-js',
     featured: false,
-    metrics: 'Zero-dependency 100/100 Lighthouse performance & persistent state',
+    metrics: 'Ultra-fast page load & clean mobile presentation',
     architecture: [
-      'Vanilla JavaScript event listeners with modular architecture',
-      'CSS custom properties for real-time theme swapping',
-      'Client-side form field validation before dispatch'
+      'Lightweight page structure for instant mobile loading',
+      'Saved dark/light theme preference',
+      'Validated inquiry form for clean leads'
     ],
     highlights: [
-      'Pure vanilla JavaScript with zero bundle overhead',
-      'Dark and light theme toggle saved to LocalStorage',
-      'Fully responsive for all mobile and desktop viewports',
-      'Live deployment on GitHub Pages'
+      'Zero bloat for instant loading on mobile data',
+      'Dark and light mode toggle',
+      'Responsive across phones and desktops',
+      'Live hosted online'
     ]
   }
 ];
@@ -458,8 +565,9 @@ export const EXPERIENCE_EDUCATION: ExperienceItem[] = [
       'Built and shipped ASALPS: an adaptive competency assessment platform in Django with relational PostgreSQL models.',
       'Constructed TUKO: an ultra low-latency (<50ms) real-time WebSocket chat app with FastAPI and in-thread AI assistant.',
       'Developed Cake & Crumbs: e-commerce portal with dynamic live cake customization and WhatsApp Business API ordering.',
+      'Shipped The Daily Bouquet: a Next.js 15 & TypeScript floral gifting storefront with Gift Concierge quiz, Trio Bundle Builder, pincode delivery checks, and live order tracking.',
       'Engineered Vektor Cloud: an enterprise cloud infrastructure monitoring command surface with telemetry visualization.',
-      '100% production deployment track record on Netlify, Render, and AWS.'
+      '100% production deployment track record on Vercel, Netlify, Render, and AWS.'
     ],
     skills: ['React', 'FastAPI', 'Django', 'WebSockets', 'Render', 'Netlify', 'PostgreSQL']
   },

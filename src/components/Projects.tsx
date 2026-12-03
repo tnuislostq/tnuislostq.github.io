@@ -39,18 +39,25 @@ export const Projects: React.FC = () => {
     setActiveFeaturedIndex((prev) => (prev > 0 ? prev - 1 : featuredProjects.length - 1));
   };
 
+  const categoryLabels: Record<Project['category'], string> = {
+    ecommerce: 'Online Store',
+    web: 'Business Site',
+    fullstack: 'Web Portal',
+    'ai-realtime': 'Interactive App'
+  };
+
   return (
     <section id="work" className="py-24 relative bg-[var(--surface-sunken)]/40 border-y border-[var(--border)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading & View Controls (quanghuynh.com editorial styling) */}
+        {/* Section Heading & View Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 text-left">
           <div className="max-w-3xl space-y-2">
-            <p className="eyebrow">Selected work</p>
+            <p className="eyebrow">Live Samples</p>
             <h2 className="text-3xl sm:text-5xl font-bold font-outfit tracking-tight text-[var(--text-primary)]">
-              Featured <span className="text-[var(--accent)]">projects</span>
+              Real websites built for <span className="text-[var(--accent)]">real businesses</span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
-              My top five full-stack and web engineering projects — deployed on live production URLs with real database schemas, API integrations, and verified repositories.
+              Explore live sample sites you can test right on your phone—built for fast loading, clear menus or catalogs, and instant customer orders.
             </p>
           </div>
 
@@ -150,7 +157,7 @@ export const Projects: React.FC = () => {
                   </span>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[10px] text-[var(--text-secondary)] uppercase">
-                      {currentProject.category}
+                      {categoryLabels[currentProject.category]}
                     </span>
                     <span className="flex items-center gap-1 text-[10px] text-[var(--accent)] font-bold">
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
@@ -276,7 +283,7 @@ export const Projects: React.FC = () => {
                     </span>
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[10px] text-[var(--text-secondary)] uppercase">
-                        {project.category}
+                        {categoryLabels[project.category]}
                       </span>
                       <span className="flex items-center gap-1 text-[10px] text-[var(--accent)] font-bold">
                         <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
@@ -364,12 +371,12 @@ export const Projects: React.FC = () => {
         <div className="mt-24 pt-16 border-t border-[var(--border)] text-left">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
-              <p className="eyebrow">Archive & Additional builds</p>
+              <p className="eyebrow">More Live Demos</p>
               <h3 className="text-2xl sm:text-4xl font-bold font-outfit text-[var(--text-primary)]">
-                More <span className="text-[var(--accent)]">projects</span>
+                More <span className="text-[var(--accent)]">live samples</span>
               </h3>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl font-sans">
-                Additional engineering projects spanning real-time WebSockets, algorithmic debt solvers, AI conversational agents, and clean web architecture.
+                Additional websites and custom tools—including a gym &amp; fitness studio site, booking &amp; tracking apps, and fast business landing pages.
               </p>
             </div>
 
@@ -399,7 +406,7 @@ export const Projects: React.FC = () => {
                       {String(featuredProjects.length + idx + 1).padStart(2, '0')}.
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[10px] text-[var(--text-secondary)] uppercase">
-                      {project.category}
+                      {categoryLabels[project.category]}
                     </span>
                   </div>
 

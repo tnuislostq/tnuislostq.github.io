@@ -780,7 +780,7 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
                 : 'text-[var(--text-tertiary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            Arch
+            Features
           </button>
         </div>
       </div>
@@ -815,7 +815,7 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
         {activeTab === 'arch' && (
           <div className="p-4 sm:p-5 bg-[var(--surface)] text-[var(--text-primary)] font-mono text-xs h-full overflow-y-auto space-y-2">
             <span className="text-[10px] uppercase tracking-wider text-[var(--accent)] block font-bold">
-              SYSTEM ARCHITECTURE SPECIFICATION
+              WHAT’S BUILT IN
             </span>
             <ul className="space-y-1.5 text-[11px]">
               {(project.architecture || [

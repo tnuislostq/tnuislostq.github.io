@@ -7,9 +7,8 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Projects } from './components/Projects';
-import { Skills } from './components/Skills';
-import { ExperienceEducation } from './components/ExperienceEducation';
-import { Certifications } from './components/Certifications';
+import { Packages } from './components/Packages';
+import { HowItWorks } from './components/HowItWorks';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { TerminalModal } from './components/TerminalModal';
@@ -17,6 +16,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { MeetTanuModal } from './components/MeetTanuModal';
 import { CustomCursor } from './components/CustomCursor';
 import { AnimatedBackground } from './components/AnimatedBackground';
+import { WebsitePackage } from './data/portfolioData';
 import { ArrowUp } from 'lucide-react';
 
 export default function App() {
@@ -33,6 +33,15 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [meetTanuOpen, setMeetTanuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState<string>('');
+
+  const handleSelectPackage = (pkg: WebsitePackage) => {
+    setSelectedPackage(pkg.selectValue);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -128,10 +137,9 @@ export default function App() {
           openMeetTanu={() => setMeetTanuOpen(true)}
         />
         <Projects />
-        <Skills />
-        <ExperienceEducation />
-        <Certifications />
-        <Contact />
+        <Packages onSelectPackage={handleSelectPackage} />
+        <HowItWorks />
+        <Contact selectedPackage={selectedPackage} />
       </main>
 
       {/* Footer */}

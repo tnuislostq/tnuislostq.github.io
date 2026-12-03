@@ -54,7 +54,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const [threatCount, setThreatCount] = useState(14289);
   const [isSimulatingTraffic, setIsSimulatingTraffic] = useState(false);
 
+  // Interactive state for The Daily Bouquet Demo
+  const [bouquetBloom, setBouquetBloom] = useState<'White Roses & Ranunculus' | 'Royal Velvet Roses' | 'Citrus Lily Bouquet'>('White Roses & Ranunculus');
+  const [bouquetAddon, setBouquetAddon] = useState<'Belgian Praline Truffles' | 'Fluted Emerald Vase' | 'Gold-Foil Calligraphy Card'>('Belgian Praline Truffles');
+  const [bouquetCurrency, setBouquetCurrency] = useState<'INR' | 'USD'>('INR');
+  const [cardTheme, setCardTheme] = useState<'Linen' | 'Blush' | 'Velvet'>('Linen');
+
   if (!project) return null;
+
+  const getBouquetTotalInr = () => {
+    const base = bouquetBloom === 'White Roses & Ranunculus' ? 1899 : bouquetBloom === 'Royal Velvet Roses' ? 1299 : 1149;
+    const addon = bouquetAddon === 'Belgian Praline Truffles' ? 499 : bouquetAddon === 'Fluted Emerald Vase' ? 599 : 149;
+    return base + addon;
+  };
 
   // Cake dynamic pricing calculation
   const getCakePrice = () => {
@@ -389,6 +401,102 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </div>
         );
 
+      case 'the-daily-bouquet': {
+        const totalInr = getBouquetTotalInr();
+        const formattedTotal = bouquetCurrency === 'INR' ? `₹${totalInr.toLocaleString('en-IN')}` : `$${(totalInr / 84).toFixed(2)}`;
+        return (
+          <div className="space-y-4 font-sans text-xs">
+            <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                  TRIO STUDIO &amp; PRINTED CARD COMPOSER · LIVE PREVIEW
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setBouquetCurrency((c) => (c === 'INR' ? 'USD' : 'INR'))}
+                  className="px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] font-mono text-[10px] font-bold text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer"
+                >
+                  {bouquetCurrency === 'INR' ? 'INR ₹' : 'USD $'}
+                </button>
+                <span className="text-[11px] font-mono font-bold text-[var(--accent)]">
+                  Bundle: {formattedTotal}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] space-y-1.5">
+                <span className="text-[10px] font-mono text-[var(--text-tertiary)] uppercase block font-bold">
+                  1. Focal Bloom
+                </span>
+                {(['White Roses & Ranunculus', 'Royal Velvet Roses', 'Citrus Lily Bouquet'] as const).map((b) => (
+                  <button
+                    key={b}
+                    onClick={() => setBouquetBloom(b)}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      bouquetBloom === b
+                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold shadow-2xs'
+                        : 'hover:bg-[var(--surface)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {b}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] space-y-1.5">
+                <span className="text-[10px] font-mono text-[var(--text-tertiary)] uppercase block font-bold">
+                  2. Gift Pairing
+                </span>
+                {(['Belgian Praline Truffles', 'Fluted Emerald Vase', 'Gold-Foil Calligraphy Card'] as const).map((a) => (
+                  <button
+                    key={a}
+                    onClick={() => setBouquetAddon(a)}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      bouquetAddon === a
+                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold shadow-2xs'
+                        : 'hover:bg-[var(--surface)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {a}
+                  </button>
+                ))}
+              </div>
+
+              <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] space-y-1.5">
+                <span className="text-[10px] font-mono text-[var(--text-tertiary)] uppercase block font-bold">
+                  3. Greeting Card Theme
+                </span>
+                {(['Linen', 'Blush', 'Velvet'] as const).map((theme) => (
+                  <button
+                    key={theme}
+                    onClick={() => setCardTheme(theme)}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                      cardTheme === theme
+                        ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold shadow-2xs'
+                        : 'hover:bg-[var(--surface)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {theme} Finish
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+              <span className="text-[var(--text-secondary)]">
+                Express Slot: <strong className="text-emerald-500">110001 • New Delhi (2-Hr &amp; Midnight)</strong> · Card: <strong>{cardTheme}</strong>
+              </span>
+              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-bold">
+                Code EMERALD10 Ready
+              </span>
+            </div>
+          </div>
+        );
+      }
+
       default:
         return (
           <div className="p-5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] text-center space-y-3 font-mono text-xs">
@@ -455,7 +563,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>Specifications & Architecture</span>
+            <span>Overview &amp; Benefits</span>
           </button>
 
           <button
@@ -467,7 +575,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             }`}
           >
             <Zap className="w-3.5 h-3.5 text-amber-400" />
-            <span>Interactive Demo & Workflow</span>
+            <span>Interactive Preview</span>
           </button>
         </div>
 
@@ -569,7 +677,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {project.architecture && (
                 <div>
                   <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-2 font-bold flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5" /> System Architecture
+                    <Layers className="w-3.5 h-3.5" /> What’s Included
                   </h4>
                   <ul className="space-y-1.5 pl-1">
                     {project.architecture.map((item, idx) => (
@@ -603,7 +711,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
               <div>
                 <h4 className="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-2 font-bold">
-                  Technologies & Stack
+                  Highlights
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {project.tags.map((tag, i) => (
