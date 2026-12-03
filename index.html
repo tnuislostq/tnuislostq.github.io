@@ -7,17 +7,18 @@
       (function () {
         var theme = 'dark';
         try {
-          theme = localStorage.getItem('tkv-portfolio-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          var saved = localStorage.getItem('tkv-portfolio-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (error) {}
         document.documentElement.dataset.theme = theme;
         if (theme === 'dark') document.documentElement.classList.add('dark');
         document.documentElement.style.backgroundColor = theme === 'light' ? '#f1ede3' : '#101913';
       }());
     </script>
-    <title>Tanu Vishwakarma — Full-Stack Developer</title>
-    <meta name="description" content="Portfolio of Tanu Vishwakarma featuring 10+ live full-stack projects (Django, FastAPI, React), AWS certification, credentials, and interactive CLI." />
-    <meta property="og:title" content="Tanu Vishwakarma — Full-Stack Developer" />
-    <meta property="og:description" content="Full-Stack Developer building end-to-end React/Next.js and Python (Django, FastAPI) applications with live deployments." />
+    <title>Tanu Vishwakarma — Web Designer &amp; High-Converting Website Builder</title>
+    <meta name="description" content="Custom-crafted, fast-loading websites and online storefronts built to turn visitors into customers—delivered in 3–5 days with clear pricing." />
+    <meta property="og:title" content="Tanu Vishwakarma — Web Designer &amp; High-Converting Website Builder" />
+    <meta property="og:description" content="Custom-crafted, fast-loading websites and online storefronts engineered for mobile visitors, Google search, and seamless customer orders." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

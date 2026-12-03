@@ -104,10 +104,10 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Colophon line */}
         <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[var(--text-tertiary)]">
-          <span>Fast, Mobile-Friendly Business Websites · Delivered in 3–5 Days</span>
+          <span>Fast, High-Converting Websites &amp; Storefronts · Delivered in 3–5 Days</span>
           <span className="flex items-center gap-2 text-[var(--accent)] font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            <span>Accepting New Small Business Website Projects</span>
+            <span>Accepting New Client &amp; Brand Website Projects</span>
           </span>
         </div>
       </div>

@@ -17,10 +17,10 @@ export const PERSONAL_INFO = {
   resumeUrl: '/resume.pdf',
   liveSiteUrl: 'https://tnuislostq.github.io/',
   availableForHire: true,
-  statusText: 'Building Fast, Mobile-Friendly Business Websites · Delivered in 3–5 Days',
-  bio: 'I build fast, mobile-friendly websites that help small businesses, bakeries, flower shops, gyms, and local brands turn visitors into paying customers—delivered in 3–5 days with clear pricing and zero tech headaches.',
+  statusText: 'Building Fast, High-Converting Websites & Storefronts · Delivered in 3–5 Days',
+  bio: 'I design and build high-converting websites and online storefronts that help growing brands, e-commerce shops, and service businesses turn visitors into paying customers—delivered in 3–5 days with clear pricing and zero tech headaches.',
   aboutDetailed: [
-    'Currently building live production web interfaces for an active e-commerce platform while helping small businesses launch clean, high-converting websites.',
+    'Currently building live production web interfaces for an active e-commerce platform while helping brands and businesses launch clean, high-converting websites.',
     'Every website I deliver is built for phones first, loads fast, works smoothly on Google search, and makes it effortless for customers to message or order from you.',
     'From flower shops and bakeries to fitness studios and service brands, you get a real working preview link in 2–3 days and free revisions before launch.'
   ],

@@ -24,7 +24,6 @@ export default function App() {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('tkv-portfolio-theme');
       if (saved === 'dark' || saved === 'light') return saved;
-      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
     return 'dark';
   });

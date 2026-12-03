@@ -32,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
 
             {/* Eyebrow tag */}
             <p className="eyebrow text-xs font-mono text-[var(--accent)] tracking-wider uppercase font-semibold">
-              Custom Business Websites · Mobile-Friendly · Delivered in 3–5 Days
+              Custom Web Design · High-Conversion Interfaces · 3–5 Day Launch
             </p>
 
             {/* Display Headline with Waving Hand */}
@@ -53,13 +53,13 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
               </div>
 
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold font-outfit tracking-tight text-[var(--text-primary)] leading-[1.15]">
-                I Build Fast, Mobile-Friendly Websites That Help Small Businesses Get More Orders.
+                I Design &amp; Build High-Converting Websites That Turn Visitors Into Customers.
               </h1>
             </div>
 
             {/* Subheadline */}
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl font-sans">
-              Clean, custom-designed websites delivered in <span className="text-[var(--text-primary)] font-semibold">3–5 days</span>—ready for mobile visitors, Google search, and instant customer inquiries.
+              Custom-crafted, fast-loading websites engineered for <span className="text-[var(--text-primary)] font-semibold">mobile visitors, Google search, and seamless customer orders</span>—delivered in days, not months.
             </p>
 
             {/* Hero Actions: See Website Packages + View Live Samples */}
@@ -104,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
                 />
                 <div className="meet-tanu-card__copy">
                   <strong>Meet Tanu</strong>
-                  <span>Business Website Builder</span>
+                  <span>Digital Product &amp; Web Designer</span>
                 </div>
                 <ArrowRight className="meet-tanu-card__arrow w-4 h-4" />
               </button>
@@ -163,10 +163,10 @@ export const Hero: React.FC<HeroProps> = ({ openTerminal, openResume, openMeetTa
               {/* Caption below Photo */}
               <div className="mt-4 text-center space-y-1">
                 <div className="font-outfit font-bold text-base text-[var(--text-primary)]">
-                  Small Business Web Designer
+                  Digital Product &amp; Brand Web Designer
                 </div>
                 <p className="text-xs font-mono text-[var(--accent)]">
-                  Mobile-First · Fast Loading · Clear Pricing
+                  Mobile-First · Fast Loading · Built to Convert
                 </p>
                 <div className="pt-0.5 flex items-center justify-center gap-2 text-[11px] font-mono text-[var(--text-tertiary)]">
                   <span className="inline-flex items-center gap-1.5">
