@@ -119,32 +119,32 @@ export const FLAGSHIP_PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'sitepulse',
-    title: 'SitePulse',
-    subtitle: 'Automated Website Performance & SEO Auditor',
+    id: 'kinetic-fitness',
+    title: 'Kinetic Fitness',
+    subtitle: 'Gym & Fitness Studio Platform',
     description:
-      'Built an automated website audit API and dashboard that inspects any live URL for SEO tags, security headers, and speed in milliseconds. Engineered with async scraping, SSRF protection, caching, and rate limiting.',
+      'Built a bold, mobile-first fitness studio website featuring tiered membership plans, weekly class schedules, coach profiles, and an instant free-trial booking flow to turn local visitors into walk-in members.',
     detailedDescription:
-      'SitePulse proves full-stack production engineering by scanning public URLs safely with SSRF IP guards, token-bucket rate limiting, and fast HTML/header diagnostics for SEO and performance audits.',
-    category: 'fullstack',
-    tags: ['Python', 'FastAPI', 'Async Scraping', 'SSRF Security'],
-    liveUrl: 'https://sitepulse-audit.onrender.com',
-    githubUrl: 'https://github.com/tnuislostq/SitePulse',
-    image: '/sitepulse.png',
-    fallbackImage: '/sitepulse.png',
+      'Kinetic Fitness gives gyms and personal training studios a high-converting digital presence—combining high-contrast editorial typography, clear membership comparisons, coach rosters, and one-tap trial booking.',
+    category: 'web',
+    tags: ['React', 'Tailwind CSS', 'Mobile-First', 'Lead Conversion'],
+    liveUrl: 'https://kinetic-fitnesss.netlify.app/',
+    githubUrl: 'https://github.com/tnuislostq/kinetic-fitness',
+    image: '/kinetic-fitness.png',
+    fallbackImage: '/kinetic-fitness.png',
     featured: true,
-    metrics: 'Async URL auditing with SSRF defense, caching & rate limiting',
+    metrics: 'Membership tier matrix, class schedules & trial booking flow',
     architecture: [
-      'Asynchronous URL fetcher with strict SSRF & private-IP protection',
-      'Automated inspection of SEO metadata, SSL, and HTTP security headers',
-      'Response caching and token-bucket rate limiting for stability',
-      'CI/CD automated checks and cloud deployment',
+      'High-impact above-the-fold hero with direct trial & plan CTAs',
+      'Weekly class schedule and certified coach roster showcase',
+      'Clear tiered membership comparison built for quick conversion',
+      'Mobile-first navigation with instant Netlify CDN delivery',
     ],
     highlights: [
-      'Instant SEO & header audit report',
-      'SSRF protection against internal network probes',
-      'In-memory caching & rate limiting',
-      'Production-ready REST API',
+      'Free trial booking & intake flow',
+      'Weekly class schedule & coaches',
+      'Tiered membership plan cards',
+      'Bold dark fitness brand UI',
     ],
   },
   {
@@ -209,6 +209,18 @@ export const FLAGSHIP_PROJECTS: Project[] = [
 
 // Remaining Engineering Projects Row
 export const MORE_PROJECTS: Project[] = [
+  {
+    id: 'sitepulse',
+    title: 'SitePulse',
+    subtitle: 'Website Audit & SEO Engine',
+    description:
+      'Production website audit API scanning URLs for SEO tags, speed, and security headers with SSRF defense, caching, and rate limiting.',
+    category: 'fullstack',
+    tags: ['FastAPI', 'Python', 'SSRF Security'],
+    liveUrl: 'https://sitepulse-audit.onrender.com',
+    githubUrl: 'https://github.com/tnuislostq/SitePulse',
+    featured: false,
+  },
   {
     id: 'flow-track',
     title: 'FlowTrack',

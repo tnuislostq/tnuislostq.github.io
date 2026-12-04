@@ -28,7 +28,7 @@ export const Projects: React.FC = () => {
               Flagship <span className="text-[var(--accent)]">Production Builds</span>
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
-              Four flagship web applications spanning SaaS interfaces, full-stack performance auditing, service booking, and mobile-first e-commerce—each shown with actual live production screenshots.
+              Four flagship web applications spanning SaaS interfaces, fitness studio conversion, luxury clinic booking, and mobile-first e-commerce—each shown with actual live production screenshots.
             </p>
           </div>
 
@@ -150,7 +150,7 @@ export const Projects: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {MORE_PROJECTS.map((project) => (
               <article
                 key={project.id}

@@ -849,7 +849,7 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
       </div>
 
       {/* Screen Viewport Stage */}
-      <div className="aspect-[16/10] sm:aspect-[16/9] w-full relative overflow-hidden bg-[var(--bg-secondary)]">
+      <div className="aspect-[16/10] w-full relative overflow-hidden bg-[var(--bg-secondary)]">
         {activeTab === 'preview' && renderProjectPreview()}
 
         {activeTab === 'demo' && project.demoGif && (
