@@ -159,6 +159,8 @@ export const FLAGSHIP_PROJECTS: Project[] = [
     tags: ['React', 'Vite', 'Tailwind CSS', 'Booking Drawer'],
     liveUrl: 'https://aurelia-derm.vercel.app',
     githubUrl: 'https://github.com/tnuislostq/aurelia-aesthetic-clinic',
+    image: '/aurelia-derm.png',
+    fallbackImage: '/aurelia-derm.png',
     featured: true,
     metrics: 'Interactive skin quiz, before/after slider & instant booking drawer',
     architecture: [
