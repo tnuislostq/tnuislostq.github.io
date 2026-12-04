@@ -6,9 +6,9 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { ExperienceEducation } from './components/ExperienceEducation';
 import { Projects } from './components/Projects';
 import { Packages } from './components/Packages';
-import { HowItWorks } from './components/HowItWorks';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { TerminalModal } from './components/TerminalModal';
@@ -16,7 +16,7 @@ import { ResumeModal } from './components/ResumeModal';
 import { MeetTanuModal } from './components/MeetTanuModal';
 import { CustomCursor } from './components/CustomCursor';
 import { AnimatedBackground } from './components/AnimatedBackground';
-import { WebsitePackage } from './data/portfolioData';
+import { ServiceOffering } from './data/portfolioData';
 import { ArrowUp } from 'lucide-react';
 
 export default function App() {
@@ -32,10 +32,10 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [meetTanuOpen, setMeetTanuOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [selectedPackage, setSelectedPackage] = useState<string>('');
+  const [selectedInquiry, setSelectedInquiry] = useState<string>('');
 
-  const handleSelectPackage = (pkg: WebsitePackage) => {
-    setSelectedPackage(pkg.selectValue);
+  const handleSelectService = (service: ServiceOffering) => {
+    setSelectedInquiry(service.inquiryValue);
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -81,7 +81,7 @@ export default function App() {
       setTheme(t);
       try {
         localStorage.setItem('tkv-portfolio-theme', t);
-      } catch (err) {}
+      } catch {}
     };
 
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -112,14 +112,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-w-full min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[var(--accent)] selection:text-[var(--accent-contrast)]">
-      {/* Animated Custom Trailing Cursor with physics, trailing particles & click ripple */}
+    <div className="min-w-full min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 relative selection:bg-[var(--accent)] selection:text-[var(--accent-contrast)] overflow-x-hidden">
       <CustomCursor />
-
-      {/* Dynamic Animated Ambient Background with floating orbs, particles, and cursor spotlight */}
       <AnimatedBackground />
 
-      {/* Navigation Header */}
       <Navbar
         theme={theme}
         toggleTheme={toggleTheme}
@@ -128,34 +124,30 @@ export default function App() {
         openMeetTanu={() => setMeetTanuOpen(true)}
       />
 
-      {/* Main Content Sections */}
       <main id="main">
         <Hero
           openTerminal={() => setTerminalOpen(true)}
           openResume={() => setResumeOpen(true)}
           openMeetTanu={() => setMeetTanuOpen(true)}
         />
+        <ExperienceEducation />
         <Projects />
-        <Packages onSelectPackage={handleSelectPackage} />
-        <HowItWorks />
-        <Contact selectedPackage={selectedPackage} />
+        <Packages onSelectService={handleSelectService} />
+        <Contact selectedInquiry={selectedInquiry} />
       </main>
 
-      {/* Footer */}
       <Footer />
 
-      {/* Floating Back to Top Button */}
       {showScrollTop && (
         <button
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[var(--accent)] hover:opacity-90 text-[var(--accent-contrast)] shadow-xl hover:scale-110 active:scale-95 transition-all duration-200"
+          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[var(--accent)] hover:opacity-90 text-[var(--accent-contrast)] shadow-xl hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </button>
       )}
 
-      {/* Modals & Overlays */}
       <TerminalModal
         isOpen={terminalOpen}
         onClose={() => setTerminalOpen(false)}

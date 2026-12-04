@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { PERSONAL_INFO, WEBSITE_PACKAGES } from '../data/portfolioData';
+import { INQUIRY_OPTIONS, PERSONAL_INFO } from '../data/portfolioData';
 import confetti from 'canvas-confetti';
 import {
   Mail,
@@ -9,35 +9,32 @@ import {
   Check,
   Linkedin,
   Github,
-  Smartphone,
-  Clock,
-  RefreshCw,
   ShieldCheck,
-  Briefcase
 } from 'lucide-react';
 import { TopoCirclesBackground } from './TopoCirclesBackground';
 import { Ridgeline } from './Ridgeline';
 
 interface ContactProps {
-  selectedPackage?: string;
+  selectedInquiry?: string;
 }
 
-export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
+export const Contact: React.FC<ContactProps> = ({ selectedInquiry }) => {
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     contact: '',
-    packageChoice: selectedPackage || WEBSITE_PACKAGES[1].selectValue,
+    inquiryType: selectedInquiry || INQUIRY_OPTIONS[0],
+    details: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitNote, setSubmitNote] = useState('');
 
   useEffect(() => {
-    if (selectedPackage) {
-      setFormData((prev) => ({ ...prev, packageChoice: selectedPackage }));
+    if (selectedInquiry) {
+      setFormData((prev) => ({ ...prev, inquiryType: selectedInquiry }));
     }
-  }, [selectedPackage]);
+  }, [selectedInquiry]);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -71,18 +68,18 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
           },
           body: JSON.stringify({
             access_key: accessKey,
-            subject: `Website Inquiry: ${formData.packageChoice} — from ${formData.name}`,
+            subject: `Portfolio Inquiry: ${formData.inquiryType} — from ${formData.name}`,
             from_name: formData.name,
             name: formData.name,
             contact: formData.contact,
-            package: formData.packageChoice,
-            message: `Name: ${formData.name}\nEmail / Instagram: ${formData.contact}\nPackage Needed: ${formData.packageChoice}`,
+            inquiry_type: formData.inquiryType,
+            message: `Name: ${formData.name}\nEmail / Handle: ${formData.contact}\nHow I Can Help: ${formData.inquiryType}\n\nDetails:\n${formData.details}`,
           }),
         });
         const data = await res.json();
         if (res.ok && data.success) {
           setSubmitted(true);
-          setSubmitNote('Your inquiry was sent directly via Web3Forms. Tanu will reply within 24 hours.');
+          setSubmitNote('Your message was delivered directly via Web3Forms. Tanu will reply within 24 hours.');
           try {
             confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 } });
           } catch {}
@@ -90,20 +87,20 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
           return;
         }
       } catch {
-        // Fallback to mailto below if network/key fails
+        // Fallback to mailto below if Web3Forms key is unavailable
       }
     }
 
     const mailtoUrl = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
-      `Website Inquiry: ${formData.packageChoice}`
+      `${formData.inquiryType} — ${formData.name}`
     )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail / Instagram Handle: ${formData.contact}\nPackage Needed: ${formData.packageChoice}`
+      `Name: ${formData.name}\nEmail / LinkedIn / Instagram Handle: ${formData.contact}\nHow Can I Help: ${formData.inquiryType}\n\nProject or Role Details:\n${formData.details}`
     )}`;
 
     window.open(mailtoUrl, '_blank');
     setSubmitted(true);
     setSubmitNote(
-      `Your inquiry draft is ready to send to ${PERSONAL_INFO.email}. Tanu typically replies within 24 hours.`
+      `Your message draft is ready to send to ${PERSONAL_INFO.email}. Tanu typically replies within 24 hours.`
     );
     try {
       confetti({ particleCount: 80, spread: 70, origin: { y: 0.7 } });
@@ -112,93 +109,34 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[var(--bg-primary)] relative overflow-hidden">
+    <section id="contact" className="py-20 sm:py-24 bg-[var(--bg-primary)] relative overflow-hidden">
       <TopoCirclesBackground />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Trust & Proof Signals Right Above the Contact Form */}
-        <div className="mb-12 p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs text-left space-y-5">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-500 text-xs font-mono font-bold">
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Real Production Experience</span>
-              </div>
-              <p className="text-base sm:text-xl font-bold font-outfit text-[var(--text-primary)] leading-snug">
-                Currently building live production web interfaces for an active e-commerce platform.
-              </p>
-            </div>
-
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--accent)] shrink-0">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Zero Risk Before Launch</span>
-            </div>
-          </div>
-
-          {/* 3 Guarantee Badges */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--border)]">
-            <div className="px-4 py-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center shrink-0">
-                <Smartphone className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs sm:text-sm font-bold font-outfit text-[var(--text-primary)]">
-                  100% Mobile-Friendly
-                </div>
-                <div className="text-[11px] font-mono text-[var(--text-tertiary)]">
-                  Tested on phones first
-                </div>
-              </div>
-            </div>
-
-            <div className="px-4 py-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center shrink-0">
-                <Clock className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs sm:text-sm font-bold font-outfit text-[var(--text-primary)]">
-                  Fast 3–5 Day Delivery
-                </div>
-                <div className="text-[11px] font-mono text-[var(--text-tertiary)]">
-                  Preview link in 2–3 days
-                </div>
-              </div>
-            </div>
-
-            <div className="px-4 py-3 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center shrink-0">
-                <RefreshCw className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-xs sm:text-sm font-bold font-outfit text-[var(--text-primary)]">
-                  Free Revisions Before Launch
-                </div>
-                <div className="text-[11px] font-mono text-[var(--text-tertiary)]">
-                  Only go live when happy
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-10 space-y-2 text-left">
-          <p className="eyebrow">Start Your Website</p>
+          <p className="eyebrow">Get In Touch</p>
           <h2 className="text-3xl sm:text-5xl font-bold font-outfit tracking-tight text-[var(--text-primary)]">
-            Get a fast website for your <span className="text-[var(--accent)]">business</span>.
+            Let’s build something <span className="text-[var(--accent)]">great together</span>.
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
-            Reach out in 15 seconds—no phone calls required. Tell me your name, email or Instagram handle, and which package you need.
+            Reach out about a frontend/full-stack role or a new website project. Messages go straight to my inbox—no personal phone number needed.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Contact Details (No phone number required) */}
+          {/* Direct Contact Card (Email & Socials only — private phone omitted) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="p-6 sm:p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs space-y-5 text-left">
-              <h3 className="text-lg font-bold font-outfit text-[var(--text-primary)]">
-                Direct Contact
-              </h3>
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold font-outfit text-[var(--text-primary)]">
+                  Direct Channels
+                </h3>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-500 font-semibold">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>24h Reply</span>
+                </span>
+              </div>
 
               {/* Email with 1-click copy */}
               <div className="p-4 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] flex items-center justify-between gap-3">
@@ -220,8 +158,9 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--accent)] border border-[var(--border)] shadow-xs transition-colors shrink-0"
+                  className="p-2 rounded-lg bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--accent)] border border-[var(--border)] shadow-xs transition-colors shrink-0 cursor-pointer"
                   title="Copy email address"
+                  aria-label="Copy email address"
                 >
                   {copied ? <Check className="w-4 h-4 text-[var(--accent)]" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -233,7 +172,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-mono text-[var(--text-tertiary)] block">Serving Clients</span>
+                  <span className="text-[10px] font-mono text-[var(--text-tertiary)] block">Availability</span>
                   <span className="text-xs sm:text-sm font-medium text-[var(--text-primary)]">
                     {PERSONAL_INFO.location}
                   </span>
@@ -241,7 +180,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
               </div>
 
               {/* Social Links */}
-              <div className="pt-2 flex items-center gap-3">
+              <div className="pt-1 flex items-center gap-3">
                 <a
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
@@ -265,19 +204,19 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
             </div>
           </div>
 
-          {/* 3-Field Friction-Free Contact Form powered by Web3Forms */}
+          {/* Upgraded Web3Forms Contact Form */}
           <div className="lg:col-span-7">
             <div className="p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs text-left">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                 <h3 className="text-lg sm:text-xl font-bold font-outfit text-[var(--text-primary)]">
-                  Request Your Website in 15 Seconds
+                  Send a Direct Message
                 </h3>
                 <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-tertiary)]">
-                  Powered by Web3Forms
+                  Delivered via Web3Forms
                 </span>
               </div>
               <p className="text-xs font-mono text-[var(--text-tertiary)] mb-6">
-                No phone number needed—just drop your details and package choice.
+                Share your contact handle, inquiry type, and role or project details.
               </p>
 
               {submitted ? (
@@ -286,7 +225,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
                     <Check className="w-6 h-6" />
                   </div>
                   <h4 className="font-outfit font-bold text-[var(--text-primary)] text-lg">
-                    Inquiry Received!
+                    Message Received!
                   </h4>
                   <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
                     {submitNote}
@@ -298,12 +237,13 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
                       setFormData({
                         name: '',
                         contact: '',
-                        packageChoice: selectedPackage || WEBSITE_PACKAGES[1].selectValue,
+                        inquiryType: selectedInquiry || INQUIRY_OPTIONS[0],
+                        details: '',
                       });
                     }}
-                    className="text-xs font-mono text-[var(--accent)] hover:underline pt-2 inline-block"
+                    className="text-xs font-mono text-[var(--accent)] hover:underline pt-2 inline-block cursor-pointer"
                   >
-                    Send another inquiry
+                    Send another message
                   </button>
                 </div>
               ) : (
@@ -314,55 +254,71 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
                   className="space-y-4"
                 >
                   <div>
-                    <label className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
+                    <label htmlFor="contact-name" className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
                       Your Name *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Priya Sharma / Bloom Studio"
+                      placeholder="e.g. Priya Sharma / Acme Labs"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-xs sm:text-sm font-sans placeholder-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
-                      Your Email / Instagram Handle *
+                    <label htmlFor="contact-handle" className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
+                      Email or LinkedIn / Instagram Handle *
                     </label>
                     <input
+                      id="contact-handle"
                       type="text"
                       name="contact"
                       required
                       value={formData.contact}
                       onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                      placeholder="e.g. priya@shop.com or @bloomstudio.in"
+                      placeholder="e.g. priya@company.com or @handle"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-xs sm:text-sm font-sans placeholder-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
-                      Which Package Do You Need? *
+                    <label htmlFor="contact-help" className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
+                      How can I help? *
                     </label>
                     <select
-                      name="package"
+                      id="contact-help"
+                      name="inquiry_type"
                       required
-                      value={formData.packageChoice}
-                      onChange={(e) => setFormData({ ...formData, packageChoice: e.target.value })}
+                      value={formData.inquiryType}
+                      onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-xs sm:text-sm font-sans focus:outline-none focus:border-[var(--accent)] transition-colors"
                     >
-                      {WEBSITE_PACKAGES.map((pkg) => (
-                        <option key={pkg.id} value={pkg.selectValue}>
-                          {pkg.selectValue}
+                      {INQUIRY_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
                         </option>
                       ))}
-                      <option value="Not Sure Yet — Help Me Choose">
-                        Not Sure Yet — Help Me Choose
-                      </option>
                     </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="contact-details" className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
+                      Project or Role Details *
+                    </label>
+                    <textarea
+                      id="contact-details"
+                      name="message"
+                      required
+                      rows={4}
+                      value={formData.details}
+                      onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                      placeholder="Share your role details, website goals, or timeline..."
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-xs sm:text-sm font-sans placeholder-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-y"
+                    />
                   </div>
 
                   <button
@@ -371,7 +327,7 @@ export const Contact: React.FC<ContactProps> = ({ selectedPackage }) => {
                     className="w-full py-3 rounded-xl bg-[var(--accent)] hover:opacity-90 disabled:opacity-60 text-[var(--accent-contrast)] font-mono font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{isSubmitting ? 'Sending...' : 'Request Free Consultation'}</span>
+                    <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                   </button>
                 </form>
               )}

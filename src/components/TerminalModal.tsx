@@ -173,7 +173,6 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose, o
           <div className="space-y-1 text-xs font-mono text-gray-300">
             <p className="text-cyan-400 font-semibold">Get In Touch with Tanu:</p>
             <p>📧 Email: <a href={`mailto:${PERSONAL_INFO.email}`} className="text-cyan-400 underline">{PERSONAL_INFO.email}</a></p>
-            <p>📱 Phone / WhatsApp: <a href={PERSONAL_INFO.whatsappUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline">{PERSONAL_INFO.phone}</a></p>
             <p>🔗 GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="text-cyan-400 underline">github.com/tnuislostq</a></p>
             <p>💼 LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 underline">{PERSONAL_INFO.linkedin}</a></p>
           </div>

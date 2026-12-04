@@ -1,148 +1,87 @@
-import React, { useState } from 'react';
-import { EXPERIENCE_EDUCATION } from '../data/portfolioData';
-import { Briefcase, GraduationCap, Calendar, MapPin, CheckCircle2, ArrowRight } from 'lucide-react';
+import React from 'react';
+import { CORE_STACK, INTERNSHIP_EXPERIENCE } from '../data/portfolioData';
+import { Briefcase, CheckCircle2, Code2 } from 'lucide-react';
 
 export const ExperienceEducation: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'all' | 'experience' | 'education'>('all');
-
-  const filteredItems = EXPERIENCE_EDUCATION.filter((item) => {
-    if (activeTab === 'all') return true;
-    return item.type === activeTab;
-  });
-
-  const experienceCount = EXPERIENCE_EDUCATION.filter((i) => i.type === 'experience').length;
-  const educationCount = EXPERIENCE_EDUCATION.filter((i) => i.type === 'education').length;
-
   return (
-    <section id="experience" className="py-24 relative bg-[var(--surface-sunken)]/40 border-b border-[var(--border)]">
+    <section
+      id="experience"
+      className="py-16 sm:py-20 relative bg-[var(--bg-primary)] border-b border-[var(--border)]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 space-y-2">
-          <p className="eyebrow">Career journey & track record</p>
-          <h2 className="text-3xl sm:text-5xl font-bold font-outfit tracking-tight text-[var(--text-primary)]">
-            Experience & <span className="text-[var(--accent)]">education</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] font-sans leading-relaxed">
-            From hands-on bootcamp training to independent production engineering and verified cloud certifications.
-          </p>
-        </div>
-
-        {/* Tab Filters */}
-        <div className="flex items-center gap-1.5 mb-14 overflow-x-auto pb-2 scrollbar-none select-none">
-          <button
-            onClick={() => setActiveTab('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all whitespace-nowrap ${
-              activeTab === 'all'
-                ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold shadow-xs'
-                : 'bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
-            }`}
-          >
-            All Milestones ({EXPERIENCE_EDUCATION.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('experience')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'experience'
-                ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold shadow-xs'
-                : 'bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
-            }`}
-          >
-            <Briefcase className="w-3.5 h-3.5" />
-            <span>Experience ({experienceCount})</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('education')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all flex items-center gap-1.5 whitespace-nowrap ${
-              activeTab === 'education'
-                ? 'bg-[var(--accent)] text-[var(--accent-contrast)] font-bold shadow-xs'
-                : 'bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border)]'
-            }`}
-          >
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>Education & Bootcamps ({educationCount})</span>
-          </button>
-        </div>
-
-        {/* Timeline Stream */}
-        <div className="max-w-4xl space-y-6 relative before:absolute before:inset-0 before:left-5 sm:before:left-6 before:w-[2px] before:bg-[var(--border)]">
-          {filteredItems.map((item) => (
-            <div
-              key={item.id}
-              className="relative pl-12 sm:pl-16 group"
-            >
-              {/* Timeline Node Badge */}
-              <div className="absolute left-2 sm:left-3 -translate-x-1/2 top-4 w-7 h-7 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--accent)] shadow-sm flex items-center justify-center z-10 transition-transform group-hover:scale-110">
-                {item.type === 'experience' ? (
-                  <Briefcase className="w-3.5 h-3.5" />
-                ) : (
-                  <GraduationCap className="w-3.5 h-3.5" />
-                )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Experience Card */}
+          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs text-left flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                <span className="eyebrow">Real-World Experience</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-500 font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Active Role</span>
+                </span>
               </div>
 
-              {/* Card Container */}
-              <div className="p-6 sm:p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs hover:border-[var(--border-strong)] transition-all space-y-4">
-                {/* Meta details */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                  <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)]">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>{item.period}</span>
-                    <span className="text-[var(--text-tertiary)]">•</span>
-                    <MapPin className="w-3 h-3 text-[var(--text-tertiary)]" />
-                    <span className="text-[var(--text-secondary)]">{item.location}</span>
-                  </div>
-
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-tertiary)] uppercase tracking-wider">
-                    {item.type}
-                  </span>
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/15 text-[var(--accent)] border border-[var(--accent)]/25 flex items-center justify-center shrink-0 mt-0.5">
+                  <Briefcase className="w-5 h-5" />
                 </div>
-
-                {/* Role & Company */}
                 <div>
-                  <h3 className="font-outfit font-bold text-lg sm:text-xl text-[var(--text-primary)]">
-                    {item.role}
-                  </h3>
-                  <div className="text-sm font-mono font-medium text-[var(--accent)] mt-0.5">
-                    {item.company}
-                  </div>
+                  <h2 className="text-xl sm:text-2xl font-bold font-outfit text-[var(--text-primary)]">
+                    {INTERNSHIP_EXPERIENCE.role}
+                  </h2>
+                  <p className="text-xs sm:text-sm font-mono text-[var(--accent)] mt-0.5">
+                    {INTERNSHIP_EXPERIENCE.meta}
+                  </p>
                 </div>
+              </div>
 
-                {/* Description */}
-                <p className="text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
-                  {item.description}
-                </p>
+              <ul className="space-y-3 pt-1">
+                {INTERNSHIP_EXPERIENCE.bullets.map((bullet, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-                {/* Key Achievements */}
-                <div className="space-y-2 pt-2">
-                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
-                    Key Highlights & Shipped Outcomes:
-                  </h4>
-                  <ul className="space-y-1.5">
-                    {item.achievements.map((ach, aIdx) => (
-                      <li key={aIdx} className="text-xs sm:text-sm text-[var(--text-secondary)] flex items-start gap-2.5 leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                        <span>{ach}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          {/* Core Stack Card */}
+          <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs text-left flex flex-col justify-between space-y-5">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+                <span className="eyebrow">Core Stack</span>
+                <Code2 className="w-4 h-4 text-[var(--accent)]" />
+              </div>
 
-                {/* Tech Skills Tagged */}
-                <div className="pt-3 border-t border-[var(--border)] flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-mono text-[var(--text-tertiary)] mr-1">
-                    Applied:
+              <h3 className="text-xl sm:text-2xl font-bold font-outfit text-[var(--text-primary)]">
+                Production Tech Stack
+              </h3>
+
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] font-sans leading-relaxed">
+                Full-stack capability across modern React interfaces, Python REST backends, relational databases, and cloud deployments.
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {CORE_STACK.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+                  >
+                    {tech}
                   </span>
-                  {item.skills.map((skill, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[var(--surface-elevated)] text-[var(--text-secondary)] border border-[var(--border)]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                ))}
               </div>
             </div>
-          ))}
+
+            <div className="pt-4 border-t border-[var(--border)] text-xs font-mono text-[var(--text-tertiary)] flex items-center justify-between">
+              <span>Git &amp; GitHub Pull Request Workflow</span>
+              <span className="text-[var(--accent)] font-semibold">Mobile-First</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

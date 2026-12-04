@@ -1,8 +1,28 @@
 import React from 'react';
-import { HOW_IT_WORKS_STEPS } from '../data/portfolioData';
 import { Send, Smartphone, Rocket } from 'lucide-react';
 
 const stepIcons = [Send, Smartphone, Rocket];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: '01',
+    timing: 'Discovery',
+    title: 'Share Your Goals & Scope',
+    description: 'Send your goals, examples, or role details—tailored scope and pricing shared privately.',
+  },
+  {
+    step: '02',
+    timing: 'Build',
+    title: 'Preview Your Live Build',
+    description: 'Test a responsive staging link on your phone and refine the UI before launch.',
+  },
+  {
+    step: '03',
+    timing: 'Launch',
+    title: 'Ship to Production',
+    description: 'Deploy cleanly to production with fast load times and reliable mobile UX.',
+  },
+];
 
 export const HowItWorks: React.FC = () => {
   return (

@@ -479,6 +479,69 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
           </div>
         );
 
+      case 'aurelia-clinic':
+        return (
+          <div className="bg-[#FAF8F5] text-[#1E1E1E] font-sans h-full flex flex-col justify-between overflow-hidden select-none p-4 sm:p-5 text-left">
+            <div className="flex items-center justify-between pb-2.5 border-b border-[#E7E2D8]">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-[#7A8B76] text-white flex items-center justify-center text-[10px] font-serif font-bold">
+                  A
+                </span>
+                <div>
+                  <span className="font-serif font-semibold text-xs sm:text-sm tracking-wide text-[#1E1E1E] block leading-none">
+                    AURELIA DERM &amp; AESTHETICS
+                  </span>
+                  <span className="text-[9px] text-[#6B6B6B]">MD-Led Clinical Dermatology</span>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-[#1E1E1E] text-[#FAF8F5] text-[9px] font-medium tracking-wide">
+                Book Consult
+              </span>
+            </div>
+
+            <div className="grid grid-cols-12 gap-3 items-center my-auto py-2">
+              <div className="col-span-7 space-y-2">
+                <span className="inline-block px-2 py-0.5 rounded-full bg-[#7A8B76]/15 text-[#51614E] text-[9px] font-mono font-semibold">
+                  Clinical Precision • Luxury Care
+                </span>
+                <h4 className="text-base sm:text-lg font-serif font-semibold text-[#1E1E1E] leading-tight">
+                  Tailored Skin Health &amp; Aesthetic Medicine
+                </h4>
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="px-2 py-0.5 rounded bg-white border border-[#E7E2D8] text-[9px] text-[#333]">
+                    HydraFacial MD
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white border border-[#E7E2D8] text-[9px] text-[#333]">
+                    Laser Toning
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-white border border-[#E7E2D8] text-[9px] text-[#C5A47E] font-semibold">
+                    3-Step Skin Quiz
+                  </span>
+                </div>
+              </div>
+
+              <div className="col-span-5 p-2.5 rounded-xl bg-white border border-[#E7E2D8] shadow-xs space-y-1.5">
+                <div className="flex items-center justify-between text-[9px] font-mono text-[#6B6B6B]">
+                  <span>NEXT SLOT</span>
+                  <span className="text-[#7A8B76] font-bold">● Open</span>
+                </div>
+                <div className="text-xs font-serif font-semibold text-[#1E1E1E]">
+                  Dr. Ananya Rao, MD
+                </div>
+                <div className="grid grid-cols-2 gap-1 text-[9px] font-mono">
+                  <span className="px-1.5 py-1 rounded bg-[#FAF8F5] border border-[#E7E2D8] text-center">10:30 AM</span>
+                  <span className="px-1.5 py-1 rounded bg-[#7A8B76] text-white text-center font-bold">4:30 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-[#E7E2D8] flex items-center justify-between text-[10px] font-mono text-[#6B6B6B]">
+              <span>Before / After Comparison Slider</span>
+              <span className="text-[#7A8B76] font-semibold">In-Clinic &amp; Video</span>
+            </div>
+          </div>
+        );
+
       case 'ai-monk':
         return (
           <div className="p-4 sm:p-5 bg-[#161715] text-[#eaebe6] font-sans h-full flex flex-col justify-between">

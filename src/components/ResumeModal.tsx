@@ -1,6 +1,6 @@
 import React from 'react';
 import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
-import { X, Download, ExternalLink, FileText, CheckCircle, Mail, Phone, MapPin, Sparkles, Heart } from 'lucide-react';
+import { X, Download, ExternalLink, Mail, Sparkles, Github } from 'lucide-react';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -59,10 +59,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               <Mail className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>{PERSONAL_INFO.email}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[var(--text-secondary)]">
-              <Phone className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>{PERSONAL_INFO.phone}</span>
-            </div>
+            <a
+              href={PERSONAL_INFO.github}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"
+            >
+              <Github className="w-3.5 h-3.5 text-[var(--accent)]" />
+              <span>github.com/{PERSONAL_INFO.githubUsername}</span>
+            </a>
           </div>
 
           {/* Verified Engineering Quality Card */}
