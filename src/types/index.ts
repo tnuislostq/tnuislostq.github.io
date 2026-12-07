@@ -9,6 +9,7 @@ export interface Project {
   liveUrl: string;
   githubUrl: string;
   image?: string;
+  fullPageImage?: string;
   fallbackImage?: string;
   featured?: boolean;
   metrics?: string;

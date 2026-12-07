@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Globe,
   Lock,
@@ -33,28 +33,54 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
   const [activeTab, setActiveTab] = useState<'preview' | 'demo' | 'arch' | 'metrics'>('preview');
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [isTourActive, setIsTourActive] = useState(false);
+  const [maxScrollPx, setMaxScrollPx] = useState(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const fullImgRef = useRef<HTMLImageElement | null>(null);
+
+  const measureScrollDistance = useCallback(() => {
+    if (!containerRef.current || !fullImgRef.current) return;
+    const distance = Math.max(0, fullImgRef.current.offsetHeight - containerRef.current.offsetHeight);
+    setMaxScrollPx(distance);
+  }, []);
 
   useEffect(() => {
     setImgError(false);
     setActiveTab('preview');
+    setIsTourActive(false);
+    setMaxScrollPx(0);
   }, [project.id]);
+
+  useEffect(() => {
+    window.addEventListener('resize', measureScrollDistance);
+    return () => window.removeEventListener('resize', measureScrollDistance);
+  }, [measureScrollDistance]);
 
   // URL display cleanly
   const displayUrl = project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   const renderProjectPreview = () => {
-    // Priority: Display real screenshot image if provided (Cake & Crumbs, Kinetic Fitness, FlowTrack, etc.)
+    // Priority: Display real screenshot image with hover auto-scroll tour if fullPageImage is available
     if (project.image && !imgError) {
       return (
         <div
+          ref={containerRef}
           onClick={() => setIsLightboxOpen(true)}
+          onMouseEnter={() => {
+            if (project.fullPageImage) {
+              measureScrollDistance();
+              setIsTourActive(true);
+            }
+          }}
+          onMouseLeave={() => setIsTourActive(false)}
           className="relative w-full h-full overflow-hidden bg-[var(--surface-sunken)] group/shot cursor-zoom-in select-none flex items-center justify-center"
-          title="Click to view full-size high-res screenshot"
+          title="Hover to auto-scroll full site • Click to open full-size preview"
         >
+          {/* Resting Screenshot (distinct framing per project) */}
           <img
             src={project.image}
             alt={`${project.title} live production screenshot`}
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/shot:scale-[1.02]"
+            className="w-full h-full object-cover object-top"
             onError={() => {
               if (project.fallbackImage && project.fallbackImage !== project.image) {
                 setImgError(false);
@@ -65,23 +91,59 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
             loading="lazy"
           />
 
-          {/* Verified Screenshot Badge */}
-          <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white flex items-center gap-1.5 shadow-md pointer-events-none">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold tracking-wide">Live UI Screenshot</span>
+          {/* Smooth Auto-Scrolling Full-Page Tour Layer on Hover / Mobile Toggle */}
+          {project.fullPageImage && (
+            <img
+              ref={fullImgRef}
+              src={project.fullPageImage}
+              alt={`${project.title} full-page feature tour`}
+              onLoad={measureScrollDistance}
+              className="absolute inset-x-0 top-0 w-full h-auto block pointer-events-none will-change-transform"
+              style={{
+                opacity: isTourActive ? 1 : 0,
+                transform: `translate3d(0, -${isTourActive ? maxScrollPx : 0}px, 0)`,
+                transition: isTourActive
+                  ? 'opacity 0.25s ease, transform 10s cubic-bezier(0.25, 0.1, 0.25, 1)'
+                  : 'opacity 0.3s ease 0.1s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            />
+          )}
+
+          {/* Top Left Status Pill */}
+          <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white flex items-center gap-1.5 shadow-md pointer-events-none z-10">
+            <span className={`w-1.5 h-1.5 rounded-full ${isTourActive ? 'bg-amber-400 animate-ping' : 'bg-emerald-400 animate-pulse'}`} />
+            <span className="font-semibold tracking-wide">
+              {isTourActive ? 'Scrolling Full Site...' : 'Live UI • Hover to Tour'}
+            </span>
           </div>
 
-          <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white opacity-0 group-hover/shot:opacity-100 transition-opacity flex items-center gap-1.5 shadow-md pointer-events-none">
-            <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
-            <span>Click to zoom in</span>
+          {/* Mobile-friendly Tap-to-Tour + Desktop Zoom Badge */}
+          <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
+            {project.fullPageImage && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  measureScrollDistance();
+                  setIsTourActive((prev) => !prev);
+                }}
+                className="sm:hidden px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/25 text-[10px] font-mono font-semibold text-emerald-300 shadow-md cursor-pointer"
+              >
+                {isTourActive ? 'Stop Tour' : 'Auto-Scroll'}
+              </button>
+            )}
+            <div className="hidden sm:flex px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white opacity-0 group-hover/shot:opacity-100 transition-opacity items-center gap-1.5 shadow-md pointer-events-none">
+              <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
+              <span>Click to inspect</span>
+            </div>
           </div>
 
           {/* Hover bar at bottom */}
-          <div className="absolute inset-x-0 bottom-0 py-2 px-3 bg-gradient-to-t from-black/80 via-black/50 to-transparent opacity-0 group-hover/shot:opacity-100 transition-opacity pointer-events-none flex items-center justify-between text-white text-[11px] font-mono">
-            <span>High-res 2560×1600 capture</span>
+          <div className="absolute inset-x-0 bottom-0 py-2 px-3 bg-gradient-to-t from-black/85 via-black/50 to-transparent opacity-0 group-hover/shot:opacity-100 transition-opacity pointer-events-none flex items-center justify-between text-white text-[11px] font-mono z-10">
+            <span>{project.fullPageImage ? 'Auto-scrolling all live sections' : 'High-res live capture'}</span>
             <span className="text-emerald-300 flex items-center gap-1">
               <ZoomIn className="w-3 h-3" />
-              <span>Click to view full size</span>
+              <span>Click to inspect full page</span>
             </span>
           </div>
         </div>
@@ -957,15 +1019,15 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
             </div>
           </div>
 
-          {/* Centered High-Res Image Viewport */}
+          {/* Centered / Scrollable High-Res Image Viewport */}
           <div
-            className="flex-1 flex items-center justify-center p-2 sm:p-4 overflow-hidden"
+            className="flex-1 flex items-start justify-center p-2 sm:p-4 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={project.image}
+              src={project.fullPageImage || project.image}
               alt={`${project.title} full high-resolution capture`}
-              className="max-h-[82vh] max-w-full rounded-lg shadow-2xl object-contain border border-white/10"
+              className="w-full max-w-5xl h-auto rounded-lg shadow-2xl border border-white/10"
             />
           </div>
 
