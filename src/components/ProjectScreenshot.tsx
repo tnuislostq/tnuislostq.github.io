@@ -103,8 +103,8 @@ export const ProjectScreenshot: React.FC<ProjectScreenshotProps> = ({ project, o
                 opacity: isTourActive ? 1 : 0,
                 transform: `translate3d(0, -${isTourActive ? maxScrollPx : 0}px, 0)`,
                 transition: isTourActive
-                  ? 'opacity 0.25s ease, transform 10s cubic-bezier(0.25, 0.1, 0.25, 1)'
-                  : 'opacity 0.3s ease 0.1s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)',
+                  ? 'opacity 0.25s ease, transform 26s linear'
+                  : 'opacity 0.35s ease 0.1s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1)',
               }}
             />
           )}
