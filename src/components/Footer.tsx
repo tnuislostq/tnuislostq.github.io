@@ -17,9 +17,9 @@ export const Footer: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <span className="font-outfit font-bold text-[var(--text-primary)] text-sm tracking-tight flex items-center gap-2">
               <img
-                src="/chi-the-cat.png"
+                src="/chi-cat-icon.png"
                 alt="Chi the cat logo"
-                className="w-6 h-6 rounded-md object-contain"
+                className="w-9 h-9 rounded-lg object-contain"
               />
               <span>Tanu Vishwakarma</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />

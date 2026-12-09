@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 style={{ '--p': navProgress } as React.CSSProperties}
               >
                 <img
-                  src="/chi-the-cat.png"
+                  src="/chi-cat-icon.png"
                   alt="Chi the cat"
                   className="select-none pointer-events-none transition-transform duration-300 group-hover:scale-105"
                 />
