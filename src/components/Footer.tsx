@@ -15,7 +15,12 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-            <span className="font-outfit font-bold text-[var(--text-primary)] text-sm tracking-tight flex items-center gap-1.5">
+            <span className="font-outfit font-bold text-[var(--text-primary)] text-sm tracking-tight flex items-center gap-2">
+              <img
+                src="/chi-the-cat.png"
+                alt="Chi the cat logo"
+                className="w-6 h-6 rounded-md object-contain"
+              />
               <span>Tanu Vishwakarma</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
             </span>

@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/chi-the-cat.png" />
     <script>
       (function () {
         var theme = 'dark';
         try {
-          var saved = localStorage.getItem('tkv-portfolio-theme');
+          var saved = localStorage.getItem('tkv-portfolio-theme-v2');
           if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (error) {}
         document.documentElement.dataset.theme = theme;
