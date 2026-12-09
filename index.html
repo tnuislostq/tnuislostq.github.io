@@ -7,7 +7,7 @@
       (function () {
         var theme = 'dark';
         try {
-          var saved = localStorage.getItem('tkv-portfolio-theme');
+          var saved = localStorage.getItem('tkv-portfolio-theme-v2');
           if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (error) {}
         document.documentElement.dataset.theme = theme;

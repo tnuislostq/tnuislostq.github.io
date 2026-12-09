@@ -22,7 +22,7 @@ import { ArrowUp } from 'lucide-react';
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('tkv-portfolio-theme');
+      const saved = localStorage.getItem('tkv-portfolio-theme-v2');
       if (saved === 'dark' || saved === 'light') return saved;
     }
     return 'dark';
@@ -53,7 +53,7 @@ export default function App() {
       root.setAttribute('data-theme', 'light');
       document.body.classList.remove('dark');
     }
-    localStorage.setItem('tkv-portfolio-theme', theme);
+    localStorage.setItem('tkv-portfolio-theme-v2', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -80,7 +80,7 @@ export default function App() {
       }
       setTheme(t);
       try {
-        localStorage.setItem('tkv-portfolio-theme', t);
+        localStorage.setItem('tkv-portfolio-theme-v2', t);
       } catch (err) {}
     };
 
